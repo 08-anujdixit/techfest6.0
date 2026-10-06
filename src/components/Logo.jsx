@@ -1,5 +1,5 @@
 import React,{useId} from 'react';
-import logo from '../assets/logo/TechFest5.0.png'
+import logo from '../assets/logo/tf6.0.jpeg'
 import '../Custom.css'
 
 const Logo = React.forwardRef(function Logo ({
