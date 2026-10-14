@@ -29,10 +29,10 @@ const Activate = () => {
         className="h-[100%] w-full py-10 md:py-2
         ">
           <h1
-          className='text-[62px] text-grad text-center font-serif md:text-[6rem] reverseFade w-full
+          className='font-bold text-[62px] text-grad text-center md:text-[6rem] reverseFade w-full
           '>TechFest 6.0</h1>
-          <p className='text-xl md:text-3xl text-grad text-center font-serif reverseFade mb-[18px] uppercase font-semibold' >Technology Driven</p>
-          <p className='text-lg md:text-2xl text-grad text-center font-serif reverseFade my-2' >
+          <p className='text-xl md:text-3xl text-grad text-center reverseFade mb-[18px] uppercase font-semibold' >Technology Driven</p>
+          <p className='text-lg md:text-2xl text-grad text-center reverseFade my-2' >
            ( 21<sup className="text-grad">st</sup>,
             22<sup className="text-grad">nd</sup> &amp;
             23<sup className="text-grad">rd</sup> January 2026 )
@@ -53,14 +53,14 @@ const Activate = () => {
         
         <div className="h-[100%] pb-20 text-center">
             <h1 
-          className='text-xl text-grad text-center font-serif md:text-3xl reverseFade 
+          className='text-xl text-grad text-center md:text-3xl reverseFade 
           '>Presented by</h1>
           
-          <p className='text-[22px] md:text-4xl text-grad text-center font-serif reverseFade 
+          <p className='text-[22px] md:text-4xl text-grad text-center reverseFade 
           ' >Department of Computer Science</p>
           
-          <p className='text-[22px] md:text-4xl text-grad text-center font-serif reverseFade' >National P.G. College</p>
-          <p className='text-[22px] md:text-4xl text-grad text-center font-serif reverseFade' >Lucknow</p>
+          <p className='text-[22px] md:text-4xl text-grad text-center reverseFade' >National P.G. College</p>
+          <p className='text-[22px] md:text-4xl text-grad text-center reverseFade' >Lucknow</p>
           
           </div>
     </main> 

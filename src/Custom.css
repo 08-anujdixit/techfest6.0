@@ -1,11 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bitter:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&display=swap');
+/*Bitter and Anton
+
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bitter:ital,wght@0,100..900;1,100..900&display=swap');
+*/
 *{
   transition: all;
   margin: 0;
   padding: 0;
+
+}
+
+p{
+  font-family: 'Bitter', sans-serif ;
+}
+h1,h2,h3,h4,h5,h6{
+  font-family: 'Space Grotesk', sans-serif ;
+  font-weight: normal;
 }
 
 #root{
   width:100%;
+}
+
+/* ===================================================
+   Faint Grid Background Effect
+   =================================================== */
+
+/* Keep the decorative background behind content within a full-height stacking context. */
+body {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+/* Fade the viewport grid from the upper center without intercepting input. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(1000px 600px at 50% 24%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(1000px 600px at 50% 24%, #000 0%, transparent 78%);
+  transition: none;
+}
+
+/* Mobile responsive optimization */
+@media (max-width: 768px) {
+  body::before {
+    background-size: 48px 48px;
+    mask-image: radial-gradient(90% 520px at 50% 20%, #000 0%, transparent 78%);
+    -webkit-mask-image: radial-gradient(90% 520px at 50% 20%, #000 0%, transparent 78%);
+  }
+}
+
+/* Reusable section overlay for local hero / container contexts */
+.bg-grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(1000px 600px at 50% 24%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(1000px 600px at 50% 24%, #000 0%, transparent 78%);
+  transition: none;
+}
+
+@media (max-width: 768px) {
+  .bg-grid-overlay {
+    background-size: 48px 48px;
+    mask-image: radial-gradient(90% 520px at 50% 20%, #000 0%, transparent 78%);
+    -webkit-mask-image: radial-gradient(90% 520px at 50% 20%, #000 0%, transparent 78%);
+  }
 }
 
 .bg-grad{
