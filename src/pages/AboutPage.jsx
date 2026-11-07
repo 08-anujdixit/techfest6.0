@@ -405,10 +405,10 @@ const AboutPage = () => {
           <p className="text-lg my-3">
             <strong className="text-grad">Sutdent Coordinators: </strong>
             <a className="block" href="tel:+919140184684">
-              +91 9140184684
+              +91 7905805451
             </a>
             <a className="block" href="tel:+919695130642">
-              +91 9695130642
+              +91 9696588404
             </a>
           </p>
         </section>

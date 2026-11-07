@@ -25,6 +25,35 @@ h1,h2,h3,h4,h5,h6{
   width:100%;
 }
 
+
+/*Activate page css*/
+/* Top-to-bottom printing animation */
+.activation-print {
+  animation: verticalPrint 4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  clip-path: inset(0 0 100% 0);
+  will-change: clip-path;
+}
+
+@keyframes verticalPrint {
+  0% {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .activation-print {
+    animation: none;
+    clip-path: none;
+  }
+}
+
+
+
 /* ===================================================
    Faint Grid Background Effect
    =================================================== */

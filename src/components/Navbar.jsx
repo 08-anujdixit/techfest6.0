@@ -24,6 +24,11 @@ export default function Navbar() {
       active: true,
     },
     {
+      name: "Timeline",
+      slug: "/home#timeline",
+      active: true,
+    },
+    {
       name: "Registration",
       slug: "/register",
       active: true,
@@ -175,9 +180,7 @@ export default function Navbar() {
           "
         >
           <span className="h-[1px] w-6 bg-blue-500/50" />
-
           TECHFEST 6.0
-
           <span className="h-[1px] w-6 bg-blue-500/50" />
         </div>
 
@@ -228,126 +231,83 @@ export default function Navbar() {
 
         {/* MENU */}
         <div
-          // className={`
-          //   absolute
-
-          //   top-[calc(100%+0.75rem)]
-
-          //   /* MOBILE */
-          //   left-1/2
-          //   -translate-x-1/2
-          //   w-[92vw]
-
-          //   /* TABLET / DESKTOP */
-          //   sm:left-auto
-          //   sm:right-3
-          //   sm:translate-x-0
-          //   sm:w-[18rem]
-
-          //   md:right-4
-          //   md:w-[21rem]
-
-          //   p-3 sm:p-3.5
-
-          //   bg-[#050b18]/98
-          //   backdrop-blur-2xl
-
-          //   border
-          //   border-[#3871ff]/40
-
-          //   rounded-xl
-
-          //   shadow-[0_15px_50px_rgba(0,0,0,0.55)]
-          //   shadow-[0_0_30px_rgba(56,113,255,0.12)]
-
-          //   transition-all duration-300 ease-out
-
-          //   origin-top
-
-          //   ${
-          //     toggleMenu
-          //       ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-          //       : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
-          //   }
-          // `}
           className={`
-  absolute
-  top-[calc(100%+0.75rem)]
+    absolute
+    top-[calc(100%+0.75rem)]
 
-  /* MOBILE */
-  left-1/2
-  -translate-x-1/2
-  w-[92vw]
+    /* MOBILE */
+    left-1/2
+    -translate-x-1/2
+    w-[92vw]
 
-  /* TABLET / DESKTOP */
-  sm:left-auto
-  sm:right-3
-  sm:translate-x-0
-  sm:w-[18rem]
-  md:right-4
-  md:w-[21rem]
+    /* TABLET / DESKTOP */
+    sm:left-auto
+    sm:right-3
+    sm:translate-x-0
+    sm:w-[18rem]
+    md:right-4
+    md:w-[21rem]
 
-  p-3 sm:p-3.5
+    /* REDUCED MENU PADDING */
+    p-2 sm:p-2.5
 
-  /* SOLID MOBILE BACKGROUND */
-  bg-[#050b18]
+    /* SOLID MOBILE BACKGROUND */
+    bg-[#050b18]
 
-  /* Glass effect only on larger screens */
-  sm:bg-[#050b18]/95
-  sm:backdrop-blur-2xl
+    /* Glass effect only on larger screens */
+    sm:bg-[#050b18]/95
+    sm:backdrop-blur-2xl
 
-  border
-  border-[#3871ff]/50
+    border
+    border-[#3871ff]/50
 
-  rounded-xl
+    rounded-xl
 
-  shadow-[0_15px_50px_rgba(0,0,0,0.75)]
-  shadow-[0_0_30px_rgba(56,113,255,0.15)]
+    shadow-[0_15px_50px_rgba(0,0,0,0.75)]
+    shadow-[0_0_30px_rgba(56,113,255,0.15)]
 
-  transition-all duration-300 ease-out
+    transition-all duration-300 ease-out
 
-  origin-top
+    origin-top
 
-  ${
-    toggleMenu
-      ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
-      : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
-  }
-`}
+    ${
+      toggleMenu
+        ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
+        : "opacity-0 scale-95 -translate-y-2 pointer-events-none"
+    }
+  `}
         >
           {/* MENU HEADER */}
           <div
             className="
-              flex
-              items-center
-              justify-center
-              gap-2
+      flex
+      items-center
+      justify-center
+      gap-2
 
-              pb-3
-              mb-2
+      pb-2
+      mb-1.5
 
-              border-b
-              border-[#3871ff]/20
+      border-b
+      border-[#3871ff]/20
 
-              text-[10px]
-              sm:text-xs
+      text-[10px]
+      sm:text-xs
 
-              tracking-[0.3em]
-              uppercase
+      tracking-[0.3em]
+      uppercase
 
-              text-blue-400/70
-              font-mono
-            "
+      text-blue-400/70
+      font-mono
+    "
           >
             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_8px_#3871ff]" />
-
             TECHFEST 6.0
-
             <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_8px_#3871ff]" />
           </div>
 
           {/* NAVIGATION */}
-          <nav className="flex flex-col items-center gap-1">
+          <nav className="flex flex-col items-center gap-0.5">
             {navBar.map((item) =>
               item.active ? (
                 <button
@@ -355,71 +315,71 @@ export default function Navbar() {
                   type="button"
                   onClick={() => handleNavigation(item)}
                   className="
-                    group
-                    relative
+            group
+            relative
 
-                    w-full
-                    flex items-center
-                    justify-center
+            w-full
+            flex items-center
+            justify-center
 
-                    px-4
-                    py-3
-                    sm:py-3.5
+            px-4
+            py-2
+            sm:py-2.5
 
-                    text-center
+            text-center
 
-                    text-gray-200
-                    hover:text-white
+            text-gray-200
+            hover:text-white
 
-                    text-sm
-                    sm:text-base
-                    md:text-lg
+            text-sm
+            sm:text-base
+            md:text-lg
 
-                    font-semibold
+            font-semibold
 
-                    rounded-lg
+            rounded-lg
 
-                    border
-                    border-transparent
+            border
+            border-transparent
 
-                    hover:border-[#3871ff]/30
-                    hover:bg-[#3871ff]/10
+            hover:border-[#3871ff]/30
+            hover:bg-[#3871ff]/10
 
-                    active:scale-[0.98]
+            active:scale-[0.98]
 
-                    transition-all duration-200
-                  "
+            transition-all duration-200
+          "
                 >
                   {/* LEFT BLUE INDICATOR */}
                   <span
                     className="
-                      absolute
-                      left-2
+              absolute
+              left-2
 
-                      w-1
-                      h-1
+              w-1
+              h-1
 
-                      rounded-full
+              rounded-full
 
-                      bg-[#3871ff]
+              bg-[#3871ff]
 
-                      opacity-0
-                      scale-0
+              opacity-0
+              scale-0
 
-                      shadow-[0_0_8px_#3871ff]
+              shadow-[0_0_8px_#3871ff]
 
-                      group-hover:opacity-100
-                      group-hover:scale-100
+              group-hover:opacity-100
+              group-hover:scale-100
 
-                      transition-all duration-200
-                    "
+              transition-all duration-200
+            "
                   />
 
                   <span
                     className="
-                      transition-all duration-200
-                      group-hover:translate-x-1
-                    "
+              transition-all duration-200
+              group-hover:translate-x-1
+            "
                   >
                     {item.name}
                   </span>
@@ -427,57 +387,57 @@ export default function Navbar() {
                   {/* RIGHT ARROW */}
                   <span
                     className="
-                      absolute
-                      right-3
+              absolute
+              right-3
 
-                      text-blue-400
+              text-blue-400
 
-                      opacity-0
-                      -translate-x-2
+              opacity-0
+              -translate-x-2
 
-                      group-hover:opacity-100
-                      group-hover:translate-x-0
+              group-hover:opacity-100
+              group-hover:translate-x-0
 
-                      transition-all duration-200
-                    "
+              transition-all duration-200
+            "
                   >
                     →
                   </span>
                 </button>
-              ) : null
+              ) : null,
             )}
           </nav>
 
           {/* MENU FOOTER */}
-        <div
-  className="
-    mt-3
-    pt-3
-    px-2
+          <div
+            className="
+      mt-2
+      pt-2
+      px-2
 
-    border-t
-    border-[#3871ff]/30
+      border-t
+      border-[#3871ff]/30
 
-    text-center
+      text-center
 
-    text-[10px]
-    sm:text-[11px]
+      text-[10px]
+      sm:text-[11px]
 
-    tracking-[0.18em]
-    uppercase
+      tracking-[0.18em]
+      uppercase
 
-    text-blue-200/80
-    font-mono
+      text-blue-200/80
+      font-mono
 
-    drop-shadow-[0_0_6px_rgba(56,113,255,0.25)]
-  "
->
-  <span className="text-[#5c8dff]">INNOVATE</span>
-  <span className="mx-1.5 text-blue-500/50">•</span>
-  <span className="text-blue-200/80">CREATE</span>
-  <span className="mx-1.5 text-blue-500/50">•</span>
-  <span className="text-[#5c8dff]">TRANSFORM</span>
-</div>
+      drop-shadow-[0_0_6px_rgba(56,113,255,0.25)]
+    "
+          >
+            <span className="text-[#5c8dff]">INNOVATE</span>
+            <span className="mx-1.5 text-blue-500/50">•</span>
+            <span className="text-blue-200/80">CREATE</span>
+            <span className="mx-1.5 text-blue-500/50">•</span>
+            <span className="text-[#5c8dff]">TRANSFORM</span>
+          </div>
         </div>
       </div>
     </header>

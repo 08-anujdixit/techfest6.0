@@ -1,8 +1,9 @@
-import React,{ StrictMode } from 'react'
+import React, { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
-import { RouterProvider, createBrowserRouter } from 'react-router-dom';
+import { RouterProvider, createBrowserRouter, Outlet } from 'react-router-dom';
+
 import EventsPage from './pages/EventsPage'
 import HomePage from './pages/HomePage'
 import RegistrationPage from './pages/RegistrationPage'
@@ -12,32 +13,52 @@ import Activate from './components/Activate'
 import Page404 from "./pages/Page404.jsx";
 import UnderDevelopment from "./pages/UnderDevelopment.jsx";
 
+// Import ScrollToHash
+import ScrollToHash from './components/ScrollToHash';
+
+// Layout wrapper
+const RootLayout = () => {
+  return (
+    <>
+      <ScrollToHash />
+      <App />
+    </>
+  );
+};
+
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <App />,
+    element: <RootLayout />,
     children: [
-      { path: "", 
+      {
+        path: "",
         element: <Activate />,
       },
-      { path: "home", 
+      {
+        path: "home",
         element: <HomePage />,
       },
-      { path: "about",
+      {
+        path: "about",
         element: <AboutPage />,
       },
-      { path: "events",
+      {
+        path: "events",
         element: <EventsPage />,
       },
-      { path: "codeathon", 
+      {
+        path: "codeathon",
         element: <CodeAThon />,
       },
-      { path: "register", 
+      {
+        path: "register",
         element: <RegistrationPage />,
       },
     ],
   },
-  { path: "*", 
+  {
+    path: "*",
     element: <Page404 />,
     // element: <UnderDevelopment />,
   },
@@ -45,6 +66,6 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-     <RouterProvider router={router}/>
+    <RouterProvider router={router} />
   </React.StrictMode>
 );
