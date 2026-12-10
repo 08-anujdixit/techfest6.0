@@ -5,10 +5,10 @@ import express from "express";
 import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
-import dns from "node:dns";
+// import dns from "node:dns";
 
-// Use working ISP DNS
-dns.setServers(["180.233.120.15"]);
+// // Use working ISP DNS
+// dns.setServers(["180.233.120.15"]);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
