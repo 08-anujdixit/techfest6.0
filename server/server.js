@@ -29,7 +29,7 @@ if (!process.env.MONGO_URI) {
 app.use(cors({
   origin: [
     "http://localhost:5173",
-    "https://npgctechfest.vercel.app"
+    "https://npgctechfest6.vercel.app"
   ],
   credentials: true
 }));
