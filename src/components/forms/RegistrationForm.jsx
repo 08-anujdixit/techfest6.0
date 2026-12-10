@@ -1,4 +1,3 @@
-
 import React, { useMemo, useState } from "react";
 import "../../Custom.css";
 import Button from "../../components/Button";
@@ -8,12 +7,15 @@ import TF_Logo from "../../assets/images/TF_Logo.jpeg";
 import { register } from "../../services/registrationService.js";
 
 // QR CODES FOR TRANSACTION
-import rs50 from "../../assets/qrImages/Rs50qr.jpg";
-import rs100 from "../../assets/qrImages/Rs100qr.jpg";
-import rs200 from "../../assets/qrImages/Rs200qr.jpg";
-import rs300 from "../../assets/qrImages/Rs300qr.jpg";
-import rs450 from "../../assets/qrImages/Rs450qr.jpg";
-import rs600 from "../../assets/qrImages/Rs600qr.jpg";
+import rs50 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs50.png";
+import rs80 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs80.png";
+import rs75 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs75.png";
+import rs100 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs100.png";
+import rs120 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs120.png";
+import rs150 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs150.png";
+import rs160 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs160.png";
+import rs225 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs225.png";
+import rs300 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs300.png";
 
 // EVENT CONFIGURATION
 const EVENTS = [
@@ -21,47 +23,38 @@ const EVENTS = [
     name: "Choose Event to Enroll",
     status: true,
     fee: 0,
-    qr: null,
-    teamBased: false,
     minMembers: 1,
     maxMembers: 1,
   },
   {
     name: "Hackathon",
     status: true,
-    fee: 150,
-    qr: null,
-    teamBased: true,
+    fee: 40,
+    feePerMember: true,
     minMembers: 2,
     maxMembers: 4,
-    feePerMember: true,
   },
   {
     name: "Expo + Pitchdeck",
     status: true,
     fee: 75,
-    qr: rs200,
-    teamBased: true,
-    minMembers: 2,
+    feePerMember: true,
+    minMembers: 1,
     maxMembers: 4,
   },
   {
     name: "Prompt Engineering",
     status: true,
-    fee: 75,
-    qr: rs100,
-    teamBased: false,
-    optionalTeam: true,
+    fee: 50,
+    feePerMember: true,
     minMembers: 1,
     maxMembers: 2,
   },
   {
-    name: "3d Photography",
+    name: "3D Photography",
     status: true,
-    fee: 75,
-    qr: rs50,
-    teamBased: false,
-    optionalTeam: true,
+    fee: 50,
+    feePerMember: true,
     minMembers: 1,
     maxMembers: 2,
   },
@@ -69,85 +62,126 @@ const EVENTS = [
     name: "Comic Strip Making",
     status: true,
     fee: 75,
-    qr: rs50,
-    teamBased: false,
+    feePerMember: false,
     minMembers: 1,
     maxMembers: 1,
   },
   {
     name: "Gaming",
     status: true,
-    fee: 100,
-    qr: rs100,
-    teamBased: true,
-    minMembers: 1,
+    fee: 300,
+    feePerMember: false,
+    minMembers: 4,
     maxMembers: 4,
   },
 ];
 
 const INITIAL_FORM_DATA = {
   name: "",
+
   phone: "",
+
   studentID: "",
+
   college: "",
+
   email: "",
+
   transactionId: "",
+
   event: "",
-  raftDebateRole: "",
+
   membercount: "",
+
   terms_and_conditions: false,
 };
 
-const getQR = (selectedEvent, membercount) => {
+
+const getEventFee = (selectedEvent, memberCount) => {
+  if (!selectedEvent) return 0;
+
+  if (selectedEvent.name === "Hackathon") {
+    const hackathonFees = { 2: 80, 3: 120, 4: 160 };
+    return hackathonFees[Number(memberCount)] || 0;
+  }
+
+  return selectedEvent.feePerMember
+    ? selectedEvent.fee * Number(memberCount || 0)
+    : selectedEvent.fee;
+};
+
+const getQR = (selectedEvent, memberCount) => {
   if (!selectedEvent) return TF_Logo;
 
-  // Hackathon retains existing ₹150-per-member QR slabs.
   if (selectedEvent.name === "Hackathon") {
-    switch (Number(membercount)) {
+    switch (Number(memberCount)) {
       case 2:
-        return rs300;
+        return rs80;
       case 3:
-        return rs450;
+        return rs120;
       case 4:
-        return rs600;
+        return rs160;
       default:
         return TF_Logo;
     }
   }
 
-  return selectedEvent.qr || TF_Logo;
+  const amount = getEventFee(selectedEvent, memberCount);
+
+  switch (amount) {
+    case 50:
+      return rs50;
+    case 75:
+      return rs75;
+    case 100:
+      return rs100;
+    case 150:
+      return rs150;
+    case 225:
+      return rs225;
+    case 300:
+      return rs300;
+    default:
+      return TF_Logo;
+  }
 };
 
 const RegistrationForm = () => {
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
+
   const [fee, setFee] = useState(0);
+
   const [regBtn, setRegBtn] = useState(false);
+
   const [loader, setLoader] = useState(false);
+
   const [show, setShow] = useState(false);
+
   const [member, setMember] = useState([]);
+
   const [teamName, setTeamName] = useState("");
+
+  // OPTIONAL 5TH (SUBSTITUTE) PLAYER - GAMING ONLY
+  const [substitute, setSubstitute] = useState("");
 
   const [response, setResponse] = useState({
     message: "Please Wait for a moment!",
+
     success: false,
   });
 
   const selectedEvent = useMemo(
     () => EVENTS.find((event) => event.name === formData.event),
+
     [formData.event],
   );
 
-  const isTeamEvent = Boolean(selectedEvent?.teamBased);
-
-  const isOptionalTeamEvent = Boolean(selectedEvent?.optionalTeam);
-
   const memberCount = Number(formData.membercount || 0);
-
-  // Team details are required for normal team events.
-  // Optional team events require them only when member count is 2.
-  const requiresTeamDetails =
-    isTeamEvent || (isOptionalTeamEvent && memberCount === 2);
-
+  const requiresTeamDetails = Boolean(selectedEvent && memberCount > 1);
+  const isGaming = selectedEvent?.name === "Gaming";
+  // Gaming and Comic have fixed team sizes, so their member count is preset and hidden.
+  const hasMemberCount =
+    selectedEvent?.name !== "Comic Strip Making" && !isGaming;
   const qrCode = getQR(selectedEvent, memberCount);
 
   // FEE CALCULATION
@@ -157,57 +191,70 @@ const RegistrationForm = () => {
       return;
     }
 
-    if (selectedEvent.feePerMember) {
-      setFee(selectedEvent.fee * memberCount);
-    } else {
-      setFee(selectedEvent.fee);
-    }
+    setFee(getEventFee(selectedEvent, memberCount));
   }, [selectedEvent, memberCount]);
 
   // RESPONSE MESSAGE
+
   const showMessage = (message, success = false, duration = 3000) => {
     setResponse({ message, success });
+
     setLoader(false);
+
     setRegBtn(true);
 
     window.setTimeout(() => {
       setRegBtn(false);
+
       setResponse((prev) => ({
         ...prev,
+
         message: "Please Wait for a moment!",
       }));
     }, duration);
   };
 
   // HANDLE FORM CHANGES
+
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
 
     if (name === "event") {
       setFormData((prev) => ({
         ...prev,
+
         event: value,
-        membercount: "",
-        raftDebateRole: "",
+
+        membercount:
+          value === "Gaming" ? 4 : value === "Comic Strip Making" ? 1 : "",
       }));
 
       setTeamName("");
+
       setMember([]);
+
+      setSubstitute("");
+
+      setShow(false);
+
       return;
     }
 
     setFormData((prev) => ({
       ...prev,
+
       [name]: type === "checkbox" ? checked : value.trim(),
     }));
   };
 
   // HANDLE MEMBER DETAILS
+
   const handleMember = (e) => {
     e.preventDefault();
 
     if (!requiresTeamDetails || memberCount <= 1) {
       setMember([]);
+
       return;
     }
 
@@ -215,6 +262,7 @@ const RegistrationForm = () => {
 
     for (let i = 0; i < memberCount - 1; i += 1) {
       const input = document.getElementById(`member${i}`);
+
       const memberName = input?.value?.trim() || "";
 
       if (memberName) {
@@ -228,18 +276,18 @@ const RegistrationForm = () => {
           memberCount - 1
         } additional member name(s).`,
       );
+
       return;
     }
 
     setMember(memberArray);
+
     showMessage("Team members added successfully!");
   };
 
   // EMAIL VALIDATION
   function validateEmail(email) {
-    return !/^[A-Za-z][A-Za-z0-9._%+-]*@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(
-      email.trim(),
-    );
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
   }
 
   // HANDLE REGISTRATION
@@ -251,87 +299,70 @@ const RegistrationForm = () => {
       return;
     }
 
-    // TEAM VALIDATION
+    if (
+      !Number.isInteger(memberCount) ||
+      memberCount < selectedEvent.minMembers ||
+      memberCount > selectedEvent.maxMembers
+    ) {
+      showMessage(
+        isGaming
+          ? "Gaming requires exactly 4 members."
+          : `For ${selectedEvent.name}, team size must be between ${selectedEvent.minMembers} and ${selectedEvent.maxMembers} member(s).`,
+      );
+      return;
+    }
+
     if (requiresTeamDetails) {
       if (!teamName.trim()) {
         showMessage("Please enter your team name.");
         return;
       }
 
-      if (
-        !Number.isInteger(memberCount) ||
-        memberCount < selectedEvent.minMembers ||
-        memberCount > selectedEvent.maxMembers
-      ) {
-        showMessage(
-          `For ${selectedEvent.name}, team size must be between ${selectedEvent.minMembers} and ${selectedEvent.maxMembers} member(s).`,
-        );
-        return;
-      }
-
       if (member.length !== memberCount - 1) {
         showMessage(
-          `You selected a team size of ${memberCount}, but have added ${
-            member.length + 1
-          } member(s). Please add all remaining team members.`,
+          isGaming
+            ? "Gaming requires the participant name and all 3 additional member names. Please fill all 3 member fields and click Add Members."
+            : `You selected a team size of ${memberCount}, but have added ${member.length + 1} member(s). Please add all remaining team members.`,
         );
         return;
       }
-    } else if (
-      !isOptionalTeamEvent &&
-      (teamName.trim() || formData.membercount || member.length)
-    ) {
-      showMessage(
-        "Team details are applicable only for team-based events. Please remove the team information.",
-      );
-
-      setFormData((prev) => ({
-        ...prev,
-        membercount: "",
-      }));
-
-      setTeamName("");
-      setMember([]);
-      return;
     }
 
-    // EMAIL VALIDATION
-    if (validateEmail(formData.email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(formData.email.trim())) {
       showMessage(
         "Please enter a valid email address (for example, abc@pqr.xyz).",
       );
       return;
     }
 
-    // PHONE VALIDATION
     if (!/^\d{10}$/.test(formData.phone.trim())) {
       showMessage("Please enter a valid 10 digit phone number.");
       return;
     }
 
-    // TERMS VALIDATION
+    if (!formData.transactionId.trim()) {
+      showMessage(
+        "Please enter the transaction number after completing payment.",
+      );
+      return;
+    }
+
     if (!formData.terms_and_conditions) {
       showMessage("Please accept the event rules and regulations to proceed.");
       return;
     }
 
-    // REGISTRATION DATA
     const registrationData = {
       formData: {
         ...formData,
-
-        membercount: isTeamEvent
-          ? memberCount
-          : isOptionalTeamEvent
-            ? memberCount === 2
-              ? 2
-              : 1
-            : null,
+        // All events, including Hackathon, require a transaction ID.
+        transactionId: formData.transactionId.trim(),
+        membercount: memberCount,
       },
-
       teamName: requiresTeamDetails ? teamName.trim() : "",
-
       member: requiresTeamDetails ? member : [],
+      // Optional 5th (substitute) player - only for Gaming, empty string if not entered
+      substitute: isGaming ? substitute.trim() : "",
     };
 
     setRegBtn(true);
@@ -353,7 +384,7 @@ const RegistrationForm = () => {
         setFormData(INITIAL_FORM_DATA);
         setTeamName("");
         setMember([]);
-
+        setSubstitute("");
         e.target.reset();
 
         window.setTimeout(() => {
@@ -362,7 +393,6 @@ const RegistrationForm = () => {
       } else {
         window.setTimeout(() => {
           setRegBtn(false);
-
           setResponse((prev) => ({
             ...prev,
             message: "Please Wait for a moment!",
@@ -371,14 +401,12 @@ const RegistrationForm = () => {
       }
     } catch (error) {
       console.error("Registration failed:", error);
-
       setResponse({
         message:
           error?.response?.data?.message ||
           "Something went wrong while submitting your registration. Please try again.",
         success: false,
       });
-
       setLoader(false);
 
       window.setTimeout(() => {
@@ -388,6 +416,7 @@ const RegistrationForm = () => {
   };
 
   // PREVENT BACKGROUND SCROLLING
+
   React.useEffect(() => {
     if (regBtn || show) {
       document.body.style.overflow = "hidden";
@@ -402,9 +431,9 @@ const RegistrationForm = () => {
 
   return (
     <>
-      <container className="w-auto h-auto flex justify-center my-10">
-
+      <div className="w-auto h-auto flex justify-center my-10">
         {/* MESSAGE RESPONSE BOX */}
+
         {regBtn && (response?.success || response?.success === false) ? (
           <div
             id="response-message"
@@ -433,6 +462,7 @@ const RegistrationForm = () => {
         ) : null}
 
         {/* QR CODE FOR TRANSACTION */}
+
         <div
           id="qrcode"
           className={`fixed inset-0 z-[1000] flex items-center justify-center p-4 md:p-8 ${
@@ -440,7 +470,6 @@ const RegistrationForm = () => {
           }`}
         >
           <div className="w-full max-w-xl rounded-xl border border-[#1D4ED8] bg-[#050816]/95 p-4 md:p-6 text-white shadow-[0_0_30px_rgba(29,78,216,0.18)]">
-
             <button
               type="button"
               aria-label="Close QR code"
@@ -451,8 +480,9 @@ const RegistrationForm = () => {
             </button>
 
             {formData.event ? (
-              isTeamEvent &&
-              (memberCount < selectedEvent.minMembers ||
+              hasMemberCount &&
+              (!Number.isInteger(memberCount) ||
+                memberCount < selectedEvent.minMembers ||
                 memberCount > selectedEvent.maxMembers) ? (
                 <p className="p-2 font-bold text-center text-sm md:text-base">
                   Please enter a valid team size to view the registration fee
@@ -462,6 +492,7 @@ const RegistrationForm = () => {
                 <>
                   <div className="flex items-center justify-between gap-4 font-bold text-sm md:text-base">
                     <p>Registration fee</p>
+
                     <p className="text-[#2563EB]">INR {fee}</p>
                   </div>
 
@@ -485,6 +516,7 @@ const RegistrationForm = () => {
         </div>
 
         {/* MAIN REGISTRATION FORM */}
+
         <div
           className={`flex w-[95%] justify-center rounded-xl bg-gradient-to-r from-[#2563EB] via-[#1D4ED8] to-[#2563EB] p-[1px] shadow-[0_0_20px_rgba(37,99,235,0.10)] md:w-[90%] ${
             regBtn ? "opacity-60" : ""
@@ -495,8 +527,8 @@ const RegistrationForm = () => {
             onSubmit={handleSubmit}
             className="h-full w-full rounded-xl bg-[#050816] p-4 font-bold text-white md:flex md:flex-wrap md:items-start md:justify-around md:p-5"
           >
-
             {/* EVENT SELECT */}
+
             <div className="my-4 min-w-0 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-3 transition-colors focus-within:border-[#2563EB] md:w-[30%]">
               <select
                 disabled={regBtn}
@@ -526,9 +558,11 @@ const RegistrationForm = () => {
             </div>
 
             {/* TEAM NAME AND MEMBER COUNT */}
-            {isTeamEvent || isOptionalTeamEvent ? (
+
+            {selectedEvent && (hasMemberCount || isGaming) ? (
               <>
                 {/* TEAM NAME */}
+
                 {requiresTeamDetails ? (
                   <div className="my-4 min-w-0 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-3 transition-colors focus-within:border-[#2563EB] md:w-[30%]">
                     <input
@@ -537,6 +571,7 @@ const RegistrationForm = () => {
                       value={teamName}
                       onChange={(e) => {
                         setTeamName(e.target.value);
+
                         setMember([]);
                       }}
                       name="teamName"
@@ -547,61 +582,60 @@ const RegistrationForm = () => {
                   </div>
                 ) : null}
 
-                {/* MEMBER COUNT */}
-                <div className="my-4 min-w-0 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-3 transition-colors focus-within:border-[#2563EB] md:w-[30%]">
-                  <input
-                    disabled={regBtn}
-                    required
-                    value={formData.membercount}
-                    onChange={(e) => {
-                      const rawValue = e.target.value;
-                      const value =
-                        rawValue === "" ? "" : Number(rawValue);
+                {/* MEMBER COUNT: Gaming and Comic are fixed, so this dropdown is hidden for them. */}
+                {hasMemberCount ? (
+                  <div className="my-4 min-w-0 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-3 transition-colors focus-within:border-[#2563EB] md:w-[30%]">
+                    <select
+                      disabled={regBtn}
+                      required
+                      name="membercount"
+                      value={formData.membercount}
+                      onChange={(e) => {
+                        const value =
+                          e.target.value === "" ? "" : Number(e.target.value);
 
-                      if (
-                        rawValue !== "" &&
-                        (!Number.isInteger(value) ||
-                          value < selectedEvent.minMembers ||
-                          value > selectedEvent.maxMembers)
-                      ) {
                         setFormData((prev) => ({
                           ...prev,
-                          membercount: rawValue,
+                          membercount: value,
                         }));
 
                         setMember([]);
 
-                        if (isOptionalTeamEvent && value !== 2) {
+                        if (value <= 1) {
                           setTeamName("");
                         }
+                      }}
+                      className="w-full min-w-0 rounded-md border border-[#1E40AF] bg-[#080F25] p-2 text-sm text-white outline-none focus:border-[#2563EB] md:text-base [color-scheme:dark] [&>option]:bg-[#080F25] [&>option]:text-white [&>option:checked]:bg-[linear-gradient(#1D4ED8,#1D4ED8)] [&>option:checked]:text-white"
+                    >
+                      <option value="" disabled>
+                        Number of Members
+                      </option>
 
-                        return;
-                      }
-
-                      setFormData((prev) => ({
-                        ...prev,
-                        membercount: value,
-                      }));
-
-                      setMember([]);
-
-                      if (isOptionalTeamEvent && value !== 2) {
-                        setTeamName("");
-                      }
-                    }}
-                    name="membercount"
-                    type="number"
-                    min={selectedEvent.minMembers}
-                    max={selectedEvent.maxMembers}
-                    step="1"
-                    placeholder={`Number of Members (${selectedEvent.minMembers}-${selectedEvent.maxMembers})`}
-                    className="w-full min-w-0 bg-transparent p-2 text-sm text-white outline-none placeholder:text-slate-400 md:text-base"
-                  />
-                </div>
+                      {Array.from(
+                        {
+                          length:
+                            selectedEvent.maxMembers -
+                            selectedEvent.minMembers +
+                            1,
+                        },
+                        (_, i) => selectedEvent.minMembers + i,
+                      ).map((count) => (
+                        <option
+                          key={count}
+                          value={count}
+                          className="bg-[#080F25] text-white"
+                        >
+                          {count}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                ) : null}
               </>
             ) : null}
 
             {/* PARTICIPANT NAME */}
+
             <div className="my-4 min-w-0 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-3 transition-colors focus-within:border-[#2563EB] md:w-[30%]">
               <input
                 disabled={regBtn}
@@ -615,6 +649,7 @@ const RegistrationForm = () => {
             </div>
 
             {/* PHONE */}
+
             <div className="my-4 min-w-0 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-3 transition-colors focus-within:border-[#2563EB] md:w-[30%]">
               <input
                 disabled={regBtn}
@@ -632,6 +667,7 @@ const RegistrationForm = () => {
             </div>
 
             {/* EMAIL */}
+
             <div className="my-4 min-w-0 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-3 transition-colors focus-within:border-[#2563EB] md:w-[30%]">
               <input
                 disabled={regBtn}
@@ -646,6 +682,7 @@ const RegistrationForm = () => {
             </div>
 
             {/* OTHER TEAM MEMBERS */}
+
             {requiresTeamDetails && memberCount > 1 ? (
               <div className="my-4 w-full min-w-0 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-4 md:mx-6">
                 <label className="mb-3 block text-lg font-bold text-[#2563EB] md:text-xl">
@@ -666,10 +703,27 @@ const RegistrationForm = () => {
                   />
                 ))}
 
-                <Button
-                  type="button"
-                  onClick={handleMember}
-                >
+                {/* OPTIONAL SUBSTITUTE PLAYER (GAMING ONLY) */}
+                {isGaming ? (
+                  <>
+                    <label className="mb-1 mt-4 block text-sm font-semibold text-slate-300 md:text-base">
+                      Substitute Player (Optional)
+                    </label>
+
+                    <input
+                      disabled={regBtn}
+                      id="substitute"
+                      name="substitute"
+                      type="text"
+                      value={substitute}
+                      placeholder="Member 5 Name (Substitute) - Optional"
+                      className="my-2 w-full min-w-0 rounded-md border border-[#1E40AF] bg-[#050816] p-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-[#2563EB] md:text-base"
+                      onChange={(e) => setSubstitute(e.target.value)}
+                    />
+                  </>
+                ) : null}
+
+                <Button type="button" onClick={handleMember}>
                   Add Members
                 </Button>
 
@@ -682,6 +736,7 @@ const RegistrationForm = () => {
             ) : null}
 
             {/* STUDENT ID */}
+
             <div className="my-4 min-w-0 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-3 transition-colors focus-within:border-[#2563EB] md:w-[30%]">
               <input
                 disabled={regBtn}
@@ -696,6 +751,7 @@ const RegistrationForm = () => {
             </div>
 
             {/* COLLEGE / SCHOOL */}
+
             <div className="my-4 min-w-0 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-3 transition-colors focus-within:border-[#2563EB] md:w-[30%]">
               <input
                 disabled={regBtn}
@@ -709,36 +765,43 @@ const RegistrationForm = () => {
             </div>
 
             {/* TRANSACTION NUMBER AND QR BUTTON */}
-            <div className="my-4 flex min-w-0 items-center gap-2 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-3 transition-colors focus-within:border-[#2563EB] md:w-[30%]">
-              <input
-                disabled={regBtn}
-                required
-                onChange={handleChange}
-                name="transactionId"
-                type="text"
-                placeholder="Transaction Number"
-                className="w-full min-w-0 bg-transparent p-2 text-sm text-white outline-none placeholder:text-slate-400 md:text-base"
-              />
 
-              <Button
-                css="m-0 h-auto"
-                btnCss="p-0 md:text-[12px]"
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setShow(true);
-                }}
-              >
-                QR
-              </Button>
-            </div>
+            {selectedEvent && selectedEvent.name !== "Choose Event to Enroll" ? (
+              <div className="my-4 flex min-w-0 items-center gap-2 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-3 transition-colors focus-within:border-[#2563EB] md:w-[30%]">
+                <input
+                  disabled={regBtn}
+                  required
+                  onChange={handleChange}
+                  value={formData.transactionId}
+                  name="transactionId"
+                  type="text"
+                  placeholder="Transaction Number"
+                  className="w-full min-w-0 bg-transparent p-2 text-sm text-white outline-none placeholder:text-slate-400 md:text-base"
+                />
+
+                <Button
+                  css="m-0 h-auto"
+                  btnCss="p-0 md:text-[12px]"
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+
+                    setShow(true);
+                  }}
+                >
+                  QR
+                </Button>
+              </div>
+            ) : null}
 
             {/* EVENT RULES */}
+
             <div className="my-4 w-full rounded-lg border border-[#1E40AF] bg-[#071329] p-3 text-blue-100 [&_*]:border-[#1E40AF]">
               <EventRules event={formData.event} />
             </div>
 
             {/* TERMS AND CONDITIONS */}
+
             <div className="my-4 min-w-0 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-4 md:w-[30%]">
               <div className="flex items-center justify-between gap-3 p-2">
                 <label className="text-sm text-slate-200">
@@ -758,6 +821,7 @@ const RegistrationForm = () => {
             </div>
 
             {/* SUBMIT BUTTON */}
+
             <div className="my-4 w-full text-center">
               <Button
                 disabled={regBtn}
@@ -769,342 +833,11 @@ const RegistrationForm = () => {
                 Submit »
               </Button>
             </div>
-
           </form>
         </div>
-      </container>
+      </div>
     </>
   );
 };
 
 export default RegistrationForm;
-
-
-// <container className='w-auto h-auto flex justify-center my-10'>
-
-//   {/*MESSAGE RESPONSE BOX*/}
-//   {
-//     regBtn && (response?.success || response?.success==false) ?
-//       <div
-//       id='response-message'
-//       className="fixed h-full w-full z-[1500] top-0 flex justify-center items-center bg-transparent-blur font-bold">
-//         <div className="bg-grad h-[50%] w-80 md:w-[60%] p-[1px] rounded-lg text-center">
-//           <div className="bg-[#001] h-full w-full rounded-lg">
-//             <div className="h-full flex justify-center items-center">
-//               <p className="text-white text-xl text-center text-justify p-10">
-//                 {loader?<Loader/>:null}
-//                 {response?.message}
-//                 {
-//                   response.success?(
-//                   <>
-//                     <br/>
-//                     <div className='mt-5 text-center'>
-//                     <p className="text-white text-xl text-center font-bold inline">Thank you for registering! </p>&#128522;</div>
-//                   </>
-//                   ):null
-//                 }
-//               </p>
-//             </div>
-//           </div>
-//         </div>
-//       </div>:null
-//   }
-
-//   {/*QR CODE FOR TRANSACTION*/}
-//   {
-//     <div
-//     id="qrcode"
-//     className={`w-full h-full p-[2rem] rounded-xl fixed top-0 z-[1000] flex justify-center items-center ${show?'bg-transparent-blur':'hidden'}`}
-//     >
-//       <div
-//       className="bg-transparent-blur border-[1px] border-gray-400 p-[1rem] w-auto md:w-[50%] text-white reverseFade"
-//       >
-//         <button
-//           className='w-full text-end text-2xl text-white mb-4'
-//           onClick={()=>{
-//             setShow((p)=>!p);
-//           }}
-//         >X</button>
-//         {formData.event?
-//           ((formData.event === 'CODE-A-THON' && ! formData.membercount)?(<p className='p-2 fon t-bold'>Please enter number of members in the team to view the QR and the registration fee.</p>):(<>
-//             <div className="text-white font-bold flex justify-between w-auto">
-//               <p>
-//                 Registration fee
-//               </p>
-//               <p>
-//                INR {fee}
-//               </p>
-//             </div>
-//             <hr className='w-auto'/>
-//             <div className="text-white rounded-xl w-full h-auto md:flex md:justify-center">
-//               <img src={returnQR(formData, events)} className="my-4 w-[100%] h-[100%] md:h-[50%] md:w-[50%] ">
-//               </img>
-//             </div>
-//           </>
-//           )):(<p className='p-2 font-bold'>Please select an event to view the QR and the registration fee.</p>)
-//         }
-//       </div>
-//     </div>
-//   }
-
-//   <div className={`bg-grad w-[90%] flex justify-center p-[0.8px] rounded-lg
-//   ${regBtn?'opacity-50':''} `}>
-//     <form
-//     id='regForm'
-//     onSubmit={(e)=>{
-//       e.preventDefault();
-//       setRegBtn((p)=>!p);
-//       setLoader((p)=>!p);
-//       handleSubmit({formData, teamName, member,},e);
-//     }}
-//     className='bg-[#000011] w-full h-full rounded-lg p-5 md:flex md:flex-wrap md:justify-around md:items-start font-bold'>
-
-//       <div className='my-5 px-3 py-4 bg-transparent-blur border-[1px] border-gray-400 md:w-[30%]
-//       '>
-
-//         <select
-//         disabled={regBtn}
-//         required
-//         className="w-full bg-transparent-blur text-gray-50 p-2 "
-//         name='event'
-//         onChange={handleChange}
-//         >
-//           {
-//             events.map((event, index) =>(
-//               <option
-//               disabled={!event.status}
-//               selected={!event.status && index===0}
-//               >
-//                 {event.name}
-//               </option>
-//             ))
-//           }
-//         </select>
-//       </div>
-
-//       { formData.event==='Last Protocol'?
-//         (
-//           <div className='my-5 px-3 py-4 bg-transparent-blur border-[1px] border-gray-400 md:w-[30%]
-//       '>
-//         <select
-//         disabled={regBtn}
-//         required
-//         className="w-full bg-transparent-blur text-gray-50 p-2 "
-//         name='raftDebateRole'
-//         onChange={handleChange}
-//         >
-//           {
-//             techRoles.map((tr, i) =>(
-//               <option
-//               disabled={!tr.status}
-//               selected={!tr.status && i===0}
-//               >
-//                 {tr.role}
-//               </option>
-//             ))
-//           }
-//         </select>
-//       </div>):null
-//       }
-
-//       {
-//         (formData.event === 'CODE-A-THON' || formData.event === 'Expo Renaissance' || formData.event ==='IT Quiz') ? (
-//           <>
-//           <div className='my-5 px-3 py-4 bg-transparent-blur border-[1px] border-gray-400 md:w-[30%]
-//         '>
-//           <input
-//           disabled={regBtn}
-//           required
-//           onChange={(e)=>{
-//             setTeamName(e.target.value)
-//           }}
-//           name='teamName'
-//           type='text'
-//           placeholder="Team Name"
-//           className="w-full bg-transparent-blur text-gray-50 p-2"
-//           />
-//         </div>
-
-//         <div className='my-5 px-3 py-4 bg-transparent-blur border-[1px] border-gray-400 md:w-[30%]
-//             '>
-//               <input
-//               disabled={regBtn}
-//               required
-//               onChange={(e)=>{
-
-//                 if( (e.target.value>4 || e.target.value<1) || (e.target.value<2 && formData.event==="CODE-A-THON")){
-//                   e.target.value=null;
-//                 }
-
-//                 if(formData.event==='IT Quiz'){
-//                   e.target.value=2;
-//                 }
-//                 handleChange(e);
-//               }}
-//               name='membercount'
-//               type='number'
-//               placeholder={
-//                 `Number of Members (${formData.event!='IT Quiz'?((formData.event=="CODE-A-THON")?"2-4":"1-4"):'only 2'})`
-//               }
-//               className="w-full bg-transparent-blur text-gray-50 p-2"
-//               />
-//             </div>
-//           </>
-//         ) : null
-//       }
-
-//       <div className='my-5 px-3 py-4 bg-transparent-blur border-[1px] border-gray-400 md:w-[30%]
-//       '>
-//         <input
-//         disabled={regBtn}
-//         required
-//         onChange={handleChange}
-//         name='name'
-//         type='text'
-//         placeholder="Participant's Name"
-//         className="w-full bg-transparent-blur text-gray-50 p-2"
-//         />
-//       </div>
-
-//       <div className='my-5 px-3 py-4 bg-transparent-blur border-[1px] border-gray-400 md:w-[30%]
-//       '>
-//         <input
-//         disabled={regBtn}
-//         required
-//         maxLength={10}
-//         pattern ="[0-9]{10}"
-//         inputMode = 'numeric'
-//         onChange={handleChange}
-//         name='phone'
-//         type='tel'
-//         placeholder='Contact Number'
-//         value={formData.phone}
-//         className="w-full bg-transparent-blur text-gray-50 p-2"/>
-//       </div>
-
-//       <div className='my-5 px-3 py-4 bg-transparent-blur border-[1px] border-gray-400 flex gap-2 items-center md:w-[30%]
-//       '>
-//         <input
-//         disabled={regBtn}
-//         required
-//         onChange={handleChange}
-//         name='email'
-//         type='text'
-//         placeholder='Email'
-//         value={formData.email}
-//         className="w-full bg-transparent-blur text-gray-50 p-2"/>
-//       </div>
-
-//       {
-//         ((formData.event === 'CODE-A-THON' || formData.event === 'Expo Renaissance' || formData.event ==='IT Quiz' ) && formData.membercount > 1 )?(<div
-//         className="my-5 px-3 py-4 bg-transparent-blur border-[1px] border-gray-400 md:w-[100%] md:mx-6"
-//         >
-//           <label className='text-grad text-xl md:text-2xl block'>
-//             Enter other member's details
-//           </label>
-//           { /*———— TEAM MEMBERS ————*/
-//             Array.from(
-//             {length: formData.membercount - 1 }).map((_, i) => (
-//                 <input
-//                   disabled={regBtn}
-//                   required
-//                   key={i}
-//                   id={`member${i}`}
-//                   name={`member${i}`}
-//                   type="text"
-//                   placeholder={`Member ${i + 2} Name`}
-//                   className="w-full bg-transparent-blur text-gray-50 p-2 my-2"
-//                 />
-//                 ))
-//           }
-//         <Button
-//         css='mt-2 w-auto'
-//         type='button'
-//         onClick={(e)=>{
-//           handleMember(e)}
-//         }
-//         >Add Members</Button>
-//          </div>) : null
-//       }
-
-//       <div className='my-5 px-3 py-4 bg-transparent-blur border-[1px] border-gray-400 flex gap-2 items-center md:w-[30%]
-//       '>
-//         <input
-//         disabled={regBtn}
-//         required
-//         onChange={handleChange}
-//         name='studentID'
-//         type='text'
-//         placeholder='Student ID/Roll No.'
-//         value={formData.studentID}
-//         className="w-full bg-transparent-blur text-gray-50 p-2"/>
-//       </div>
-
-//       <div className='my-5 px-3 py-4 bg-transparent-blur border-[1px] border-gray-400 md:w-[30%]
-//       '>
-//         <input
-//         disabled={regBtn}
-//         required
-//         onChange={handleChange}
-//         name='college'
-//         type='text'
-//         placeholder='College/School'
-//         rows="4"
-//         className="w-full bg-transparent-blur text-gray-50 p-2"/>
-//       </div>
-
-//       <div className='my-5 p-3 bg-transparent-blur border-[1px] border-gray-400 md:w-[30%] flex gap-4 justify-center items-center
-//       '>
-//         <input
-//         disabled={regBtn}
-//         required
-//         onChange={handleChange}
-//         name='transactionId'
-//         type='text'
-//         placeholder='Transaction Number'
-//         rows="4"
-//         className="w-full bg-transparent-blur text-gray-50 p-2"/>
-
-//         <Button
-//         css='m-0 h-auto'
-//         btnCss='p-0 md:text-[12px]'
-//         type='button'
-//         onClick={(e)=>{
-//           e.preventDefault();
-//           !show?setShow((prev)=>!prev):null;
-//         }}
-//         >QR</Button>
-//       </div>
-
-//       <EventRules event={formData.event} />
-
-//       <div className='my-5 px-3 py-4 bg-transparent-blur border-[1px] border-gray-400 md:w-[30%] text-center
-//       '>
-//         <div className="bg-transparent-blur flex justify-between items-center gap-2 p-2">
-//           <label
-//           className="w-auto text-gray-50 text-sm">
-//           I agree to all rules and regulations for the event.
-//           </label>
-//           <input
-//           disabled={regBtn}
-//           required
-//           onChange={handleChange}
-//           name='terms_and_conditions'
-//           type='checkbox'
-//           className='w-auto h-[20px] accent-[#FF1F6A]'
-//           />
-//         </div>
-//       </div>
-
-//       <div className="w-full text-center">
-//         <Button
-//         disabled={regBtn}
-//         type='submit'
-//         css={`${regBtn?'opacity-25':''}`}
-//         >
-//           Submit  »
-//         </Button>
-//       </div>
-//     </form>
-//   </div>
-// </container>

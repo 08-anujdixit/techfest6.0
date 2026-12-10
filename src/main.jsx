@@ -11,6 +11,7 @@ import AboutPage from './pages/AboutPage'
 import CodeAThon from './pages/hackathon/CodeAThon'
 import Activate from './components/Activate'
 import Page404 from "./pages/Page404.jsx";
+import Gaming from "./pages/Gaming.jsx"
 import UnderDevelopment from "./pages/UnderDevelopment.jsx";
 
 // Import ScrollToHash
@@ -48,8 +49,12 @@ const router = createBrowserRouter([
         element: <EventsPage />,
       },
       {
-        path: "codeathon",
+        path: "hackathon",
         element: <CodeAThon />,
+      },
+      {
+        path: "gaming",
+        element: <Gaming/>
       },
       {
         path: "register",

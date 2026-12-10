@@ -1,32 +1,56 @@
+
 import mongoose from "mongoose";
 import cors from "cors";
 import express from "express";
 import dotenv from "dotenv";
+import path from "path";
+import { fileURLToPath } from "url";
+import dns from "node:dns";
 
-dotenv.config();
+// Use working ISP DNS
+dns.setServers(["180.233.120.15"]);
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Load environment variables
+dotenv.config({ path: path.join(__dirname, ".env") });
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Validate MongoDB URI
+if (!process.env.MONGO_URI) {
+  console.error("MONGO_URI is missing from .env");
+  process.exit(1);
+}
+
 // Middleware
 app.use(cors({
-  origin: ["http://localhost:5173", "https://npgctechfest.vercel.app"],
+  origin: [
+    "http://localhost:5173",
+    "https://npgctechfest.vercel.app"
+  ],
   credentials: true
 }));
 
 app.use(express.json());
 
-// IMPORTING ROUTES 
-import registrationRoutes from './routes/registrationRoutes.js';
-import dataRoutes from './routes/dataRoutes.js';
+// Routes
+import registrationRoutes from "./routes/registrationRoutes.js";
 
-app.use('/api/registration', registrationRoutes);
+app.use("/api/registration", registrationRoutes);
 
-app.use('/api/fetchdata', dataRoutes);
+// Connect MongoDB and start server
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => {
+    console.log("MongoDB connected successfully!");
 
-mongoose.connect(process.env.MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-}).then(() => {
-  console.log('MongoDB connected');
-  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-}).catch(err => console.log(err));
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  })
+  .catch((error) => {
+    console.error("MongoDB connection failed:", error.message);
+    process.exit(1);
+  });

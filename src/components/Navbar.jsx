@@ -40,7 +40,12 @@ export default function Navbar() {
     },
     {
       name: "Hackathon",
-      slug: "/codeathon",
+      slug: "/hackathon",
+      active: true,
+    },
+    {
+      name: "Gaming (FREE FIRE)",
+      slug: "/gaming",
       active: true,
     },
     {
@@ -98,7 +103,7 @@ export default function Navbar() {
         sticky top-0 z-[1100]
         w-full
         px-2 sm:px-3 md:px-5
-        pt-2
+        pt-2 md:pt-1.5
       "
     >
       {/* NAVBAR */}
@@ -107,7 +112,7 @@ export default function Navbar() {
           relative
           flex items-center justify-between
           w-full
-          min-h-[3.7rem] md:min-h-[4.5rem]
+          min-h-[3.7rem] md:min-h-[3.5rem]
           px-3 sm:px-4 md:px-6
 
           bg-[#050b18]/90
@@ -155,7 +160,7 @@ export default function Navbar() {
             h="
               h-[2.3rem]
               sm:h-[2.7rem]
-              md:h-[3.5rem]
+              md:h-[2.6rem]
             "
           />
         </Link>
@@ -201,11 +206,12 @@ export default function Navbar() {
 
             w-10 h-10
             sm:w-11 sm:h-11
-            md:w-12 md:h-12
+            md:w-10 md:h-10
 
             text-blue-100
             text-2xl
             sm:text-3xl
+            md:text-2xl
 
             rounded-lg
 

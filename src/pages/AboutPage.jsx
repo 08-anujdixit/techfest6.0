@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "../Custom.css";
 
-//SPONSORS
+// SPONSORS
 import idp from "../assets/sponsors/idp.png";
 // import imps from "../assets/sponsors/imps.png";
 // import itv from "../assets/sponsors/it-vedant.png";
@@ -10,6 +10,7 @@ const AboutPage = () => {
   const [showQuery, setShowQuery] = useState(null);
 
   const sponsors = [idp];
+
   const terms_and_conditions = [
     {
       k: 1,
@@ -207,18 +208,38 @@ const AboutPage = () => {
       >
         About Us
       </h1>
-      <section className="my-8 ">
-        <div className=" my-2 w-[100%] flex-wrap">
-          {/* <p className="text-gray-300 w-auto px-5 text-justify "><a href="https://www.npgc.in/" target="_blank"><span className="text-grad font-extrabold font-mono">National Post Graduate College</span></a>, established in 2005, stands as a beacon of academic excellence and innovation. With a serene and inclusive campus, the college is dedicated to nurturing talent and fostering growth in every student. The Computer Science department, a cornerstone of the institution, embraces the latest technological advancements to deliver a robust, industry-oriented education. The college equips students with the skills and confidence to excel in their chosen fields by emphasizing research, internships, and hands-on learning. Complemented by a vibrant array of cultural, sports, and extracurricular opportunities, the college shapes well-rounded individuals prepared to make meaningful contributions to society.
-            </p> */}
-          <p className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 text-center sm:text-justify text-sm sm:text-base lg:text-lg leading-7 sm:leading-8 text-gray-300 font-medium text-justify">
+
+      <section className="my-8 text-justify">
+        <div className="my-2 w-[100%] flex-wrap">
+          {/* 
+          <p className="text-gray-300 w-auto px-5 text-justify">
+            <a href="https://www.npgc.in/" target="_blank">
+              <span className="text-grad font-extrabold font-mono">
+                National Post Graduate College
+              </span>
+            </a>
+            , established in 2005, stands as a beacon of academic excellence
+            and innovation. With a serene and inclusive campus, the college
+            is dedicated to nurturing talent and fostering growth in every
+            student. The Computer Science department, a cornerstone of the
+            institution, embraces the latest technological advancements to
+            deliver a robust, industry-oriented education. The college equips
+            students with the skills and confidence to excel in their chosen
+            fields by emphasizing research, internships, and hands-on
+            learning. Complemented by a vibrant array of cultural, sports,
+            and extracurricular opportunities, the college shapes
+            well-rounded individuals prepared to make meaningful
+            contributions to society.
+          </p>
+          */}
+
+          <p className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8 text-gray-300 text-sm sm:text-base md:text-lg leading-7 md:leading-8 font-medium">
             <a
               href="https://www.npgc.in/"
               target="_blank"
               rel="noopener noreferrer"
-              
             >
-              <span className="text-blue-500 font-bold ">
+              <span className="text-blue-500 font-bold">
                 National Post Graduate College
               </span>
             </a>
@@ -238,181 +259,179 @@ const AboutPage = () => {
       </section>
 
       {/* SECTION FOR CODE OF CUNDUCT */}
-      {
-        <section id="coc" className="aboutpage ">
-          <h2 className="mb-2 font-bold">Code of Conduct</h2>
-          <div className="overflow-auto">
-            <ul>
-              {terms_and_conditions.map((tnC) => (
-                <>
-                  <li key={tnC.k} className="text-xl my-4 text-grad">
-                    {tnC.k}. {tnC.heading}
-                  </li>
-                  <li className="text-sm pl-6 text-justify">{tnC.disc}</li>
-                </>
-              ))}
-            </ul>
-          </div>
-        </section>
-      }
+      <section id="coc" className="aboutpage">
+        <h2 className="mb-2 font-bold">Code of Conduct</h2>
+
+        <div className="overflow-auto">
+          <ul>
+            {terms_and_conditions.map((tnC) => (
+              <>
+                <li key={tnC.k} className="text-xl my-4 text-grad">
+                  {tnC.k}. {tnC.heading}
+                </li>
+                <li className="text-sm pl-6">{tnC.disc}</li>
+              </>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* SECTION FOR PRIVACY AND POLICY */}
-      {
-        <section id="privacy-policy" className="aboutpage">
-          <h2 className="mb-2 font-bold">Privacy Policy</h2>
-          <p className="text-gray-300 w-auto text-justify text-sm">
-            This Privacy Policy explains how{" "}
-            <a href="/">
-              <span className="text-grad font-extrabold  font-mono">
-                Techfest 6.0
-              </span>
-            </a>
-            , organized by National Post Graduate College, Lucknow, collects,
-            uses, and protects your information.
-          </p>
-          <div className="overflow-auto">
-            <ul>
-              {privacy_policy.map((pnp) => (
-                <>
-                  <li key={pnp.k} className="text-xl my-4 text-grad">
-                    {pnp.k}. {pnp.heading}
-                  </li>
-                  <li className="text-sm pl-6 text-justify">{pnp.disc}</li>
-                </>
-              ))}
-            </ul>
-          </div>
-        </section>
-      }
+      <section id="privacy-policy" className="aboutpage">
+        <h2 className="mb-2 font-bold">Privacy Policy</h2>
+
+        <p className="text-gray-300 w-auto text-sm">
+          This Privacy Policy explains how{" "}
+          <a href="/">
+            <span className="text-grad font-extrabold font-mono">
+              Techfest 6.0
+            </span>
+          </a>
+          , organized by National Post Graduate College, Lucknow, collects,
+          uses, and protects your information.
+        </p>
+
+        <div className="overflow-auto">
+          <ul>
+            {privacy_policy.map((pnp) => (
+              <>
+                <li key={pnp.k} className="text-xl my-4 text-grad">
+                  {pnp.k}. {pnp.heading}
+                </li>
+                <li className="text-sm pl-6">{pnp.disc}</li>
+              </>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* SECTION FOR REFUND POLICY */}
-      {
-        <section id="refund-policy" className="aboutpage">
-          <h2 className="mb-2 font-bold">Refund and Cancellation Policy</h2>
-          <p className="text-gray-300 w-auto text-justify text-sm">
-            We want to ensure a smooth and transparent process for all
-            participants of{" "}
-            <a href="/">
-              <span className="text-grad font-extrabold  font-mono">
-                Techfest 6.0
-              </span>
-            </a>
-            . Below is our Refund and Cancellation Policy:
-          </p>
-          <div className="overflow-auto">
-            <ul>
-              {refund_policy.map((rp) => (
-                <>
-                  <li key={rp.k} className="text-xl my-4 text-grad">
-                    {rp.k}. {rp.heading}
-                  </li>
-                  <li className="text-sm pl-6 text-justify">
-                    {rp.disc}
-                    <ul>
-                      {rp.conditions?.map((co, index) => (
-                        <>
-                          <li key={index} className="text-xl my-4 text-grad">
-                            {String.fromCharCode(index + 97)}) {co.heading}
-                          </li>
-                          <li className="text-sm pl-6 text-justify">
-                            {co.disc}
-                          </li>
-                        </>
-                      ))}
-                    </ul>
-                  </li>
-                </>
-              ))}
-            </ul>
-          </div>
-          <p className="text-gray-300 w-auto text-justify text-sm my-10">
-            We hope this policy helps clarify any questions you may have. Thank
-            you for participating in{" "}
-            <a href="/">
-              <span className="text-grad font-extrabold  font-mono">
-                Techfest 6.0
-              </span>
-            </a>{" "}
-            !
-          </p>
-        </section>
-      }
+      <section id="refund-policy" className="aboutpage">
+        <h2 className="mb-2 font-bold">Refund and Cancellation Policy</h2>
+
+        <p className="text-gray-300 w-auto text-sm">
+          We want to ensure a smooth and transparent process for all
+          participants of{" "}
+          <a href="/">
+            <span className="text-grad font-extrabold font-mono">
+              Techfest 6.0
+            </span>
+          </a>
+          . Below is our Refund and Cancellation Policy:
+        </p>
+
+        <div className="overflow-auto">
+          <ul>
+            {refund_policy.map((rp) => (
+              <>
+                <li key={rp.k} className="text-xl my-4 text-grad">
+                  {rp.k}. {rp.heading}
+                </li>
+
+                <li className="text-sm pl-6">
+                  {rp.disc}
+
+                  <ul>
+                    {rp.conditions?.map((co, index) => (
+                      <>
+                        <li key={index} className="text-xl my-4 text-grad">
+                          {String.fromCharCode(index + 97)}) {co.heading}
+                        </li>
+
+                        <li className="text-sm pl-6">{co.disc}</li>
+                      </>
+                    ))}
+                  </ul>
+                </li>
+              </>
+            ))}
+          </ul>
+        </div>
+
+        <p className="text-gray-300 w-auto text-sm my-10">
+          We hope this policy helps clarify any questions you may have. Thank
+          you for participating in{" "}
+          <a href="/">
+            <span className="text-grad font-extrabold font-mono">
+              Techfest 6.0
+            </span>
+          </a>{" "}
+          !
+        </p>
+      </section>
 
       {/* SECTION FOR SPONSORS */}
-      {
-        <section id="sponsors" className="aboutpage">
-          <h2 className="mb-0 font-bold">Our Esteemed Sponsors</h2>
-          <div className="bg-transparent-blur text-[16px] text-justify p-4 my-4 font-bold border-[1px] border-[#aaa] md:flex justify-around">
-            {sponsors.map((sp, i) => (
-              <img
-                className="my-2 w-[100%] md:w-[15%] rounded border-[1px] border-black-700"
-                src={sp}
-                id={i}
-              ></img>
-            ))}
-          </div>
-        </section>
-      }
+      <section id="sponsors" className="aboutpage">
+        <h2 className="mb-0 font-bold">Our Esteemed Sponsors</h2>
+
+        <div className="bg-transparent-blur text-[16px] p-4 my-4 font-bold border-[1px] border-[#aaa] md:flex justify-around">
+          {sponsors.map((sp, i) => (
+            <img
+              className="my-2 w-[100%] md:w-[15%] rounded border-[1px] border-black-700"
+              src={sp}
+              id={i}
+            />
+          ))}
+        </div>
+      </section>
 
       {/* SECTION FOR QUERIES */}
-      {
-        <section id="query" className="aboutpage">
-          <h2 className="mb-2 font-bold">Queries</h2>
-          {queries.map((q, index) => (
-            <div className="border-[1px] border-[#aaa] bg-transparent-blur p-2 my-4 font-bold">
-              <button
-                id={index}
-                className="text-start text-lg text-grad w-[90%]"
-                onClick={() => {
-                  setShowQuery((prev) => (showQuery === index ? null : index));
-                }}
+      <section id="query" className="aboutpage">
+        <h2 className="mb-2 font-bold">Queries</h2>
+
+        {queries.map((q, index) => (
+          <div className="border-[1px] border-[#aaa] bg-transparent-blur p-2 my-4 font-bold">
+            <button
+              id={index}
+              className="text-start text-lg text-grad w-[90%]"
+              onClick={() => {
+                setShowQuery((prev) => (showQuery === index ? null : index));
+              }}
+            >
+              {q.query}
+            </button>
+
+            {showQuery === index && (
+              <div
+                id={`query-about-${index}`}
+                className="bg-transparent-blur m-2"
               >
-                {q.query}
-              </button>
-              {showQuery === index && (
-                <div
-                  id={`query-about-${index}`}
-                  className="bg-transparent-blur m-2"
-                >
-                  <p className={`text-sm text-justify p-4`}>{q.ans}</p>
-                </div>
-              )}
-            </div>
-          ))}
-        </section>
-      }
+                <p className="text-sm p-4">{q.ans}</p>
+              </div>
+            )}
+          </div>
+        ))}
+      </section>
 
       {/* SECTION FOR CONTACTING */}
-      {
-        <section id="contactus" className="aboutpage">
-          <h2 class="mb-2 font-bold">Contact Us</h2>
-          <p className="text-lg my-3">
-            <strong className="text-grad">Email Address: </strong>
-            <a className="block" href="mailto:techfest5.0@gmail.com">
-              techfest6.0npgc@gmail.com
-            </a>
-          </p>
-          <p className="text-lg my-3">
-            <strong className="text-grad">Operational Address: </strong>
-            <a
-              className="block"
-              href="geo:26.8500,80.9490?q=National+PG+College"
-            >
-              National Post Graduate College, 2 Rana Pratap Marg, Hazratganj,
-              Lucknow, Uttar Pradesh, India
-            </a>
-          </p>
-          <p className="text-lg my-3">
-            <strong className="text-grad">Sutdent Coordinators: </strong>
-            <a className="block" href="tel:+919140184684">
-              +91 7905805451
-            </a>
-            <a className="block" href="tel:+919695130642">
-              +91 9696588404
-            </a>
-          </p>
-        </section>
-      }
+      <section id="contactus" className="aboutpage">
+        <h2 className="mb-2 font-bold">Contact Us</h2>
+
+        <p className="text-lg my-3">
+          <strong className="text-grad">Email Address: </strong>
+          <a className="block" href="mailto:techfest5.0@gmail.com">
+            techfest6.0npgc@gmail.com
+          </a>
+        </p>
+
+        <p className="text-lg my-3">
+          <strong className="text-grad">Operational Address: </strong>
+          <a className="block" href="geo:26.8500,80.9490?q=National+PG+College">
+            National Post Graduate College, 2 Rana Pratap Marg, Hazratganj,
+            Lucknow, Uttar Pradesh, India
+          </a>
+        </p>
+
+        <p className="text-lg my-3">
+          <strong className="text-grad">Student Coordinators: </strong>
+          <a className="block" href="tel:+919140184684">
+            +91 7905805451
+          </a>
+          <a className="block" href="tel:+919695130642">
+            +91 9696588404
+          </a>
+        </p>
+      </section>
     </container>
   );
 };

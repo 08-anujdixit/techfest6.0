@@ -1,0 +1,75 @@
+/* Keeps text readable on top of the rain */
+.hero-text {
+  filter: drop-shadow(0 0 2px rgba(2, 11, 22, 0.95))
+    drop-shadow(0 2px 12px rgba(2, 11, 22, 0.9));
+}
+
+/* Soft dark pool behind the content (the rain stays visible at the edges) */
+.hero-scrim {
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 50%,
+    rgba(2, 11, 22, 0.78) 0%,
+    rgba(2, 11, 22, 0.5) 55%,
+    rgba(2, 11, 22, 0) 100%
+  );
+}
+
+/* Logo glitch: idle most of the time, short RGB-split bursts */
+.logo-glitch {
+  position: relative;
+  max-width: 82vw;
+  animation: logo-glitch 5s infinite;
+  will-change: transform, filter;
+}
+.logo-glitch img,
+.logo-glitch svg {
+  max-width: 100%;
+  height: auto;
+}
+
+@keyframes logo-glitch {
+  0%,
+  86%,
+  100% {
+    transform: none;
+    filter: drop-shadow(0 0 10px rgba(0, 153, 255, 0.35));
+    clip-path: none;
+  }
+  87% {
+    transform: translate(-4px, 1px) skewX(6deg);
+    filter: drop-shadow(4px 0 #ff2a6d) drop-shadow(-4px 0 #00e5ff);
+    clip-path: inset(12% 0 55% 0);
+  }
+  88% {
+    transform: translate(5px, -1px) skewX(-4deg);
+    filter: drop-shadow(-4px 0 #ff2a6d) drop-shadow(4px 0 #00e5ff);
+    clip-path: inset(58% 0 8% 0);
+  }
+  89% {
+    transform: translate(-2px, 0);
+    filter: drop-shadow(3px 0 #ff2a6d) drop-shadow(-3px 0 #00e5ff)
+      hue-rotate(40deg);
+    clip-path: inset(30% 0 35% 0);
+  }
+  90% {
+    transform: none;
+    filter: drop-shadow(0 0 10px rgba(0, 153, 255, 0.35));
+    clip-path: none;
+  }
+  93% {
+    transform: translate(3px, 0) skewX(-8deg);
+    filter: drop-shadow(-3px 0 #00e5ff) drop-shadow(3px 0 #ff2a6d);
+    clip-path: inset(0 0 70% 0);
+  }
+  94% {
+    transform: none;
+    filter: drop-shadow(0 0 10px rgba(0, 153, 255, 0.35));
+    clip-path: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-glitch {
+    animation: none;
+  }
+}

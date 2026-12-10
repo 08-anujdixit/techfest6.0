@@ -98,7 +98,7 @@ function Timeline() {
   //     ],
   //   },
   // ];
-  const timeline = [
+const timeline = [
   {
     day: "21",
     events_day: [
@@ -108,39 +108,34 @@ function Timeline() {
         time: "9:00 a.m. - 11:00 a.m.",
       },
       {
-        title: "Expo + Pitch Deck",
+        title: "Expo + Pitch Desk",
         location: "Auditorium",
         time: "11:00 a.m. - 5:00 p.m.",
       },
       {
-        title: "3D Photography",
-        location: "Open Campus",
-        time: "11:00 a.m. - 1:00 p.m.",
-      },
-      {
-        title: "Comic Making",
+        title: "Prompt Engineering",
         location: "Labs",
-        time: "1:00 p.m. - 5:00 p.m.",
-      },
+        time: "11:00 a.m. - 2:00 p.m.",
+      }
     ],
   },
   {
     day: "22",
     events_day: [
       {
-        title: "Hackathon Presentations",
+        title: "Hackathon",
         location: "Auditorium",
-        time: "8:00 a.m. - 5:00 p.m.",
+        time: "8:00 a.m. - 6:00 p.m.",
       },
       {
-        title: "Prompt Engineering",
-        location: "Labs",
-        time: "9:00 a.m. - 1:00 p.m.",
+        title: "3D Photography",
+        location: "Open Campus",
+        time: "10:00 a.m. - 1:00 p.m.",
       },
       {
-        title: "Gaming Event",
-        location: "Computer Labs",
-        time: "10:00 a.m. - 4:00 p.m.",
+        title: "Gaming Tournament",
+        location: "Auditorium",
+        time: "1:00 p.m. - 4:00 p.m.",
       },
     ],
   },
@@ -148,9 +143,19 @@ function Timeline() {
     day: "23",
     events_day: [
       {
-        title: "Judging & Result Preparation",
+        title: "Gaming Tournament (Offline Round)",
         location: "Auditorium",
-        time: "1:00 p.m. - 2:00 p.m.",
+        time: "8:00 a.m. - 2:00 p.m.",
+      },
+      {
+        title: "Comic Strip Making",
+        location: "Labs",
+        time: "9:00 a.m. - 1:00 p.m.",
+      },
+      {
+        title: "HACKAHTON: Presentations & Judging",
+        location: "Auditorium",
+        time: "10:00 a.m. - 1:00 p.m.",
       },
       {
         title: "Prize Distribution",
@@ -224,46 +229,46 @@ const HomePage = () => {
   const navigate = useNavigate();
   return (
     <container className="">
-      <section className="my-8">
-        <h1
-          className={`text-grad text-5xl md:text-6xl font-bold tracking-wide text-center w-full my-4`}
-        >
-          Introduction
-        </h1>
-        <div className=" my-2 w-[100%] flex-wrap">
-          <p className="text-gray-300 w-auto px-5 text-justify">
-            At{" "}
-            <a href="/">
-              <span className="text-grad font-extrabold font-mono">
-                TechFest 6.0
-              </span>
-            </a>
-            , we bring together curious minds, passionate innovators, creative
-            thinkers, and technology enthusiasts for an exciting celebration of
-            technology, innovation, and creativity. This year, we’re taking
-            things further with a dynamic lineup of events designed to challenge
-            skills, spark ideas, and turn imagination into action. From coding
-            and technology challenges to creative and innovative competitions,
-            TechFest 6.0 offers a platform for students from schools, colleges,
-            and universities to showcase their talent, learn something new,
-            compete, and inspire.
-          </p>
-          <p className="text-gray-300 w-auto px-5 text-justify mt-3 ">
-            The mission of{" "}
-            <a href="/">
-              <span className="text-grad font-extrabold font-mono">
-                TechFest 6.0
-              </span>
-            </a>{" "}
-            is to drive forward innovation and foster a culture of
-            collaboration, learning, and exploration among students and young
-            professionals. By offering a platform where technology meets
-            creativity, we empower the next generation of problem-solvers,
-            entrepreneurs, and coders. This fest is a movement that highlights
-            the ever-expanding role of technology in shaping our future.
-          </p>
-        </div>
-      </section>
+<section className="my-8 text-justify">
+  <h1 className="text-grad text-5xl md:text-6xl font-bold tracking-wide text-center w-full my-4">
+    Introduction
+  </h1>
+
+  <div className="my-2 w-full px-5 md:px-8 space-y-3">
+    <p className="text-gray-300 text-sm sm:text-base md:text-lg leading-7 md:leading-8">
+      At{" "}
+      <a href="/">
+        <span className="text-grad font-extrabold font-mono">
+          TechFest 6.0
+        </span>
+      </a>
+      , we bring together curious minds, passionate innovators, creative
+      thinkers, and technology enthusiasts for an exciting celebration of
+      technology, innovation, and creativity. This year, we’re taking
+      things further with a dynamic lineup of events designed to challenge
+      skills, spark ideas, and turn imagination into action. From coding
+      and technology challenges to creative and innovative competitions,
+      TechFest 6.0 offers a platform for students from schools, colleges,
+      and universities to showcase their talent, learn something new,
+      compete, and inspire.
+    </p>
+
+    <p className="text-gray-300 text-sm sm:text-base md:text-lg leading-7 md:leading-8">
+      The mission of{" "}
+      <a href="/">
+        <span className="text-grad font-extrabold font-mono">
+          TechFest 6.0
+        </span>
+      </a>{" "}
+      is to drive forward innovation and foster a culture of
+      collaboration, learning, and exploration among students and young
+      professionals. By offering a platform where technology meets
+      creativity, we empower the next generation of problem-solvers,
+      entrepreneurs, and coders. This fest is a movement that highlights
+      the ever-expanding role of technology in shaping our future.
+    </p>
+  </div>
+</section>
       <div className="flex justify-center">
         <Button
           css="m-[2rem] text-2xl"

@@ -1,8 +1,8 @@
-import express from 'express';
-import {sendRoles} from '../controllers/sendDataController.js';
+// import express from 'express';
+// import {sendRoles} from '../controllers/sendDataController.js';
 
-const router = express.Router();
+// const router = express.Router();
 
-router.get('/fetchroles', sendRoles);
+// router.get('/fetchroles', sendRoles);
 
-export default router;
+// export default router;

@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
     server: {
     allowedHosts: [
-      'dns-thirty-sending-passport.trycloudflare.com',
+      'islands-reservoir-commissioner-virtue.trycloudflare.com',
     ],
   },
 })
