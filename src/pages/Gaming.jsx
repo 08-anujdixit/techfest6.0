@@ -1,3 +1,4 @@
+
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import "../Custom.css";
@@ -114,7 +115,7 @@ const Gaming = () => {
         </div>
       </section>
 
-      {/* Rules Section — organized most-important-first */}
+      {/* Rules Section */}
       <section
         id="gaming-rules"
         className="scroll-mt-24 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14"
@@ -126,7 +127,7 @@ const Gaming = () => {
 
           <div className="mt-6 space-y-6 text-sm sm:text-base leading-relaxed text-gray-300">
 
-            {/* 1. TOURNAMENT FORMAT — most important: what the tournament is, when, who advances */}
+            {/* 1. TOURNAMENT FORMAT */}
             <div>
               <h3 className="text-base sm:text-lg font-bold text-white mb-2">
                 1. Tournament Format
@@ -134,25 +135,27 @@ const Gaming = () => {
               <ul className="list-disc list-inside space-y-1">
                 <li>
                   <span className="font-semibold text-white">
-                    Round 1 — Online Qualifiers (21 January 2027):
+                    Round 1 — Online Qualifiers:
                   </span>{" "}
+                  {/* TODO: Add/update Round 1 date here */}
                   48 teams divided into 4 groups of 12. Each group plays 1
                   match. Top 6 teams from each group qualify (24 teams advance).
                   No points carry forward to Round 2.
                 </li>
                 <li>
                   <span className="font-semibold text-white">
-                    Round 2 — Offline Knockout (23 January 2027, National P.G.
-                    College, Lucknow):
+                    Round 2 — Offline Knockout:
                   </span>{" "}
+                  {/* TODO: Add/update Round 2 date and venue here */}
                   24 qualified teams divided into 2 groups of 12. Each group
                   plays 1 match. Top 6 teams from each group qualify (12 teams
                   advance to Grand Finals). No points carry forward to Round 3.
                 </li>
                 <li>
                   <span className="font-semibold text-white">
-                    Round 3 — Offline Grand Finals (23 January 2027):
+                    Round 3 — Offline Grand Finals:
                   </span>{" "}
+                  {/* TODO: Add/update Grand Finals date here */}
                   12 qualified teams compete in 6 matches. Every team begins
                   with 0 points. The team with the highest cumulative score
                   across all 6 matches wins.
@@ -160,7 +163,7 @@ const Gaming = () => {
               </ul>
             </div>
 
-            {/* 2. TEAM REGISTRATION — who can play, squad rules, substitutes */}
+            {/* 2. TEAM REGISTRATION */}
             <div>
               <h3 className="text-base sm:text-lg font-bold text-white mb-2">
                 2. Team Registration Rules
@@ -182,7 +185,7 @@ const Gaming = () => {
               </ul>
             </div>
 
-            {/* 3. SCORING — how the winner is decided, points table */}
+            {/* 3. SCORING */}
             <div>
               <h3 className="text-base sm:text-lg font-bold text-white mb-2">
                 3. Official Scoring System (Grand Finals — 6 Matches)
@@ -218,7 +221,7 @@ const Gaming = () => {
               </ul>
             </div>
 
-            {/* 4. GENERAL RULES — schedule, rooms, captains, fair play */}
+            {/* 4. GENERAL RULES */}
             <div>
               <h3 className="text-base sm:text-lg font-bold text-white mb-2">
                 4. General Rules
@@ -239,7 +242,7 @@ const Gaming = () => {
               </ul>
             </div>
 
-            {/* 5. GAMEPLAY & FAIR PLAY — cheating, glitches, emulators */}
+            {/* 5. GAMEPLAY & FAIR PLAY */}
             <div>
               <h3 className="text-base sm:text-lg font-bold text-white mb-2">
                 5. Gameplay &amp; Fair Play Rules
@@ -268,13 +271,16 @@ const Gaming = () => {
               </ul>
             </div>
 
-            {/* 6. ONLINE QUALIFIERS — Round 1 remote rules */}
+            {/* 6. ONLINE QUALIFIERS */}
             <div>
               <h3 className="text-base sm:text-lg font-bold text-white mb-2">
                 6. Online Qualifier Rules
               </h3>
               <ul className="list-disc list-inside space-y-1">
-                <li>Round 1 takes place online on 22 January 2027.</li>
+                <li>
+                  Round 1 takes place online.
+                  {/* TODO: Add/update Round 1 date here */}
+                </li>
                 <li>Teams may participate remotely.</li>
                 <li>
                   Group allocations and match timings will be announced in
@@ -295,15 +301,15 @@ const Gaming = () => {
               </ul>
             </div>
 
-            {/* 7. OFFLINE VENUE — reporting, identity check, discipline, Wi-Fi */}
+            {/* 7. OFFLINE VENUE */}
             <div>
               <h3 className="text-base sm:text-lg font-bold text-white mb-2">
                 7. Offline Venue Rules
               </h3>
               <ul className="list-disc list-inside space-y-1">
                 <li>
-                  Qualified teams must report to National P.G. College on 23
-                  January 2027.
+                  Qualified teams must report to National P.G. College.
+                  {/* TODO: Add/update offline reporting date here */}
                 </li>
                 <li>Teams must report at the time announced by organizers.</li>
                 <li>Player identity and game accounts may be verified.</li>
@@ -325,7 +331,7 @@ const Gaming = () => {
               </ul>
             </div>
 
-            {/* 8. TECHNICAL & NETWORK — devices, backup net, no auto-rematch */}
+            {/* 8. TECHNICAL & NETWORK */}
             <div>
               <h3 className="text-base sm:text-lg font-bold text-white mb-2">
                 8. Technical &amp; Network Rules
@@ -367,7 +373,7 @@ const Gaming = () => {
               </ul>
             </div>
 
-            {/* 9. DISCIPLINE & DISQUALIFICATION — penalties, abuse, removal */}
+            {/* 9. DISCIPLINE & DISQUALIFICATION */}
             <div>
               <h3 className="text-base sm:text-lg font-bold text-white mb-2">
                 9. Discipline &amp; Disqualification
@@ -391,7 +397,7 @@ const Gaming = () => {
               </ul>
             </div>
 
-            {/* 10. RESULTS & DISPUTES — least important: how results are finalized */}
+            {/* 10. RESULTS & DISPUTES */}
             <div>
               <h3 className="text-base sm:text-lg font-bold text-white mb-2">
                 10. Results &amp; Disputes

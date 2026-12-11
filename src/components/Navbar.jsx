@@ -18,16 +18,16 @@ export default function Navbar() {
       slug: "/home",
       active: true,
     },
-    {
-      name: "Brochure",
-      slug: "/brochure/Techfest 5.0 Brochure.pdf",
-      active: true,
-    },
-    {
-      name: "Timeline",
-      slug: "/home#timeline",
-      active: true,
-    },
+    // {
+    //   name: "Brochure",
+    //   slug: "/brochure/Techfest 5.0 Brochure.pdf",
+    //   active: true,
+    // },
+    // {
+    //   name: "Timeline",
+    //   slug: "/home#timeline",
+    //   active: true,
+    // },
     {
       name: "Registration",
       slug: "/register",

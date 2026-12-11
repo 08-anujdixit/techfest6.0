@@ -9,7 +9,7 @@ import idp from "../assets/sponsors/idp.png";
 const AboutPage = () => {
   const [showQuery, setShowQuery] = useState(null);
 
-  const sponsors = [idp];
+  // const sponsors = [];
 
   const terms_and_conditions = [
     {
@@ -361,7 +361,7 @@ const AboutPage = () => {
       </section>
 
       {/* SECTION FOR SPONSORS */}
-      <section id="sponsors" className="aboutpage">
+      {/* <section id="sponsors" className="aboutpage">
         <h2 className="mb-0 font-bold">Our Esteemed Sponsors</h2>
 
         <div className="bg-transparent-blur text-[16px] p-4 my-4 font-bold border-[1px] border-[#aaa] md:flex justify-around">
@@ -373,7 +373,7 @@ const AboutPage = () => {
             />
           ))}
         </div>
-      </section>
+      </section> */}
 
       {/* SECTION FOR QUERIES */}
       <section id="query" className="aboutpage">

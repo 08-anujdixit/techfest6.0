@@ -6,36 +6,37 @@ import RegistrationForm from "../components/forms/RegistrationForm.jsx";
 
 const RegistrationPage = () => {
   const notices = [
-    'Registration verification may take 1–2 business days.',
-    'Ensure valid email and phone details for communication.',
+    // 'Registration verification may take 1–2 business days.',
+    // 'Ensure valid email and phone details for communication.',
+    "Something Big Is Loading… Registrations Soon!",
   ];
 
   return (
-    <container className="">
+    <main className="flex w-full flex-1 flex-col">
       <div className="relative my-0 h-auto px-4 py-4 text-center">
         {/* Subtle electric-blue glow */}
         <div
           aria-hidden="true"
           className="
-          pointer-events-none absolute inset-0 -z-10
-          mx-auto h-20 max-w-md
-          rounded-full
-         bg-[#2448D8]/[0.08]
-          blur-3xl
-        "
+            pointer-events-none absolute inset-0 -z-10
+            mx-auto h-20 max-w-md
+            rounded-full
+            bg-[#2448D8]/[0.08]
+            blur-3xl
+          "
         />
 
         <h1
           className="
-          bg-gradient-to-r
-          from-[#2e5fff]
-          via-[#4fb6ff]
-          to-[#1f54ff]
-          bg-clip-text
-          text-transparent
-          text-3xl sm:text-4xl md:text-6xl
-          font-bold tracking-wide
-          py-3
+            bg-gradient-to-r
+            from-[#2e5fff]
+            via-[#4fb6ff]
+            to-[#1f54ff]
+            bg-clip-text
+            text-transparent
+            text-3xl sm:text-4xl md:text-6xl
+            font-bold tracking-wide
+            py-3
           "
         >
           Registration Form
@@ -62,11 +63,11 @@ const RegistrationPage = () => {
         >
           <h3
             className="
-            mb-3 flex items-center gap-2
-            border-b border-[#1D4ED8]/40
-            pb-3 text-xl font-bold
-            text-[#60A5FA]
-          "
+              mb-3 flex items-center gap-2
+              border-b border-[#1D4ED8]/40
+              pb-3 text-xl font-bold
+              text-[#60A5FA]
+            "
           >
             <span className="text-[#3B82F6]">✧</span>
             Notices
@@ -77,11 +78,11 @@ const RegistrationPage = () => {
               <p
                 key={i}
                 className="
-            flex items-start gap-2
-            pt-1 text-left text-sm
-            font-medium leading-relaxed
-            text-blue-100
-          "
+                  flex items-start gap-2
+                  pt-1 text-left text-sm
+                  font-medium leading-relaxed
+                  text-blue-100
+                "
               >
                 <span className="mt-0.5 shrink-0 text-[#3B82F6]">✧</span>
                 <span>{n}</span>
@@ -91,9 +92,9 @@ const RegistrationPage = () => {
         </div>
       )}
 
-      <RegistrationForm />
-      <div id="particlesBg">{/* <ParticlesBackground/> */}</div>
-    </container>
+      {/* <RegistrationForm /> */}
+      {/* <div id="particlesBg"><ParticlesBackground/></div> */}
+    </main>
   );
 };
 
