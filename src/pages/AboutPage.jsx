@@ -424,11 +424,11 @@ const AboutPage = () => {
 
         <p className="text-lg my-3">
           <strong className="text-grad">Student Coordinators: </strong>
-          <a className="block" href="tel:+919140184684">
+          <a className="block" href="tel:+917905805451">
             +91 7905805451
           </a>
-          <a className="block" href="tel:+919695130642">
-            +91 9696588404
+          <a className="block" href="tel:+918795044201">
+            +91 8795044201
           </a>
         </p>
       </section>
