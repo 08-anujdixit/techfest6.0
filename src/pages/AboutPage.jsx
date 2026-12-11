@@ -409,7 +409,7 @@ const AboutPage = () => {
 
         <p className="text-lg my-3">
           <strong className="text-grad">Email Address: </strong>
-          <a className="block" href="mailto:techfest5.0@gmail.com">
+          <a className="block" href="mailto:techfest6.0npgc@gmail.com">
             techfest6.0npgc@gmail.com
           </a>
         </p>

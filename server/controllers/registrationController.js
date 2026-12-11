@@ -146,7 +146,7 @@ export const register = async (req, res) => {
 
     return res.status(201).json({
       message:
-        "Registration submitted successfully. Your details are under verification. You will be contacted via email within 1–2 business days.",
+        "Registration submitted successfully. Your details are under verification. You will be contacted within 1–2 business days.",
 
       registration: {
         regID: newRegistration.regID,
