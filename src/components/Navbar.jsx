@@ -23,19 +23,19 @@ export default function Navbar() {
     //   slug: "/brochure/Techfest 5.0 Brochure.pdf",
     //   active: true,
     // },
-    // {
-    //   name: "Timeline",
-    //   slug: "/home#timeline",
-    //   active: true,
-    // },
     {
-      name: "Registration",
-      slug: "/register",
+      name: "Timeline",
+      slug: "/home#timeline",
       active: true,
     },
     {
       name: "Events",
       slug: "/events",
+      active: true,
+    },
+    {
+      name: "Registration",
+      slug: "/register",
       active: true,
     },
     {
@@ -53,6 +53,11 @@ export default function Navbar() {
       slug: "/about",
       active: true,
     },
+    // {
+    //   name: "Our Sponsors",
+    //   slug: "/sponsors",
+    //   active: true
+    // },
     {
       name: "Contact Us",
       slug: "/about/#contactus",

@@ -14,12 +14,15 @@ const CodeAThon = () => {
   };
 
   const schedule = [
-    { time: "8:00 – 9:00 AM", details: "Registration" },
+    { time: "8:00 – 9:00 AM", details: "Participants Check-in and Setup" },
     { time: "9:00 – 9:30 AM", details: "Opening & Briefing" },
-    { time: "9:30 – 2:00 PM", details: "Coding Phase 1" },
-    { time: "2:00 – 2:30 PM", details: "Afternoon Refreshment" },
-    { time: "2:30 – 4:30 PM", details: "Coding Phase 2" },
-    { time: "4:30 – 5:00 PM", details: "Project Submission" },
+    { time: "9:30 – 10:00 AM", details: "Problem Statement Announcement & Guidelines" },
+    { time: "10:00 – 1:00 PM", details: "Development Phase 1" },
+    { time: "1:00 – 1:30 PM", details: "Refreshment Break" },
+    { time: "1:30 – 3:30 PM", details: "Development Phase 2" },
+    { time: "1:30 – 3:30 PM", details: "Development Phase 2" },
+    { time: "3:30 – 5:30 PM", details: "Final Development and Testing" },
+    { time: "5:30 – 6:00 PM", details: "Project Submission" },
     {
       time: "Next Day",
       details: "Presentation, Judging & Certificate Distribution",
@@ -72,7 +75,7 @@ const CodeAThon = () => {
   ];
 
   const eventDetails = [
-    { label: "Duration", value: "8 Hours" },
+    { label: "Duration", value: "10 Hours" },
     { label: "Team Size", value: "2–4 Members" },
     { label: "Development", value: "Build from Scratch" },
     { label: "Technology", value: "Any Preferred Tech Stack" },

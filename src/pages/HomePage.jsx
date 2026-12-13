@@ -6,78 +6,76 @@ import "../Custom.css";
 import { Link } from "react-router-dom";
 //COMPLETE TIMELINE FOR EVENT
 function Timeline() {
-  const timeline = [
-    {
-      day: "21",
-      events_day: [
-        {
-          title: "Inauguration",
-          location: "Auditorium",
-          time: "9:00 a.m. - 11:00 a.m.",
-        },
-        {
-          title: "Expo + Pitch Desk",
-          location: "Auditorium",
-          time: "11:00 a.m. - 5:00 p.m.",
-        },
-        {
-          title: "Prompt Engineering",
-          location: "Labs",
-          time: "11:00 a.m. - 2:00 p.m.",
-        },
-      ],
-    },
-    {
-      day: "22",
-      events_day: [
-        {
-          title: "Hackathon",
-          location: "Auditorium",
-          time: "8:00 a.m. - 6:00 p.m.",
-        },
-        {
-          title: "3D Photography",
-          location: "Open Campus",
-          time: "10:00 a.m. - 1:00 p.m.",
-        },
-        {
-          title: "Gaming Tournament",
-          location: "Auditorium",
-          time: "1:00 p.m. - 4:00 p.m.",
-        },
-      ],
-    },
-    {
-      day: "23",
-      events_day: [
-        {
-          title: "Gaming Tournament (Offline Round)",
-          location: "Auditorium",
-          time: "8:00 a.m. - 2:00 p.m.",
-        },
-        {
-          title: "Comic Strip Making",
-          location: "Labs",
-          time: "9:00 a.m. - 1:00 p.m.",
-        },
-        {
-          title: "HACKAHTON: Presentations & Judging",
-          location: "Auditorium",
-          time: "10:00 a.m. - 1:00 p.m.",
-        },
-        {
-          title: "Prize Distribution",
-          location: "Auditorium",
-          time: "2:00 p.m. - 4:00 p.m.",
-        },
-        {
-          title: "Closing Ceremony",
-          location: "Auditorium",
-          time: "4:00 p.m. - 5:00 p.m.",
-        },
-      ],
-    },
-  ];
+
+const timeline = [
+  {
+    day: "21",
+    events_day: [
+      {
+        title: "Inauguration Ceremony",
+        location: "Auditorium 1",
+        time: "9:00 a.m. – 11:00 a.m.",
+      },
+      {
+        title: "Expo & Pitching",
+        location: "Auditorium 1 & Lobby",
+        time: "11:00 a.m. – 5:00 p.m.",
+      },
+      {
+        title: "Prompt Engineering",
+        location: "Computer Labs 3 & 4",
+        time: "11:00 a.m. – 2:00 p.m.",
+      },
+      {
+        title: "Gaming Tournament – Round 1",
+        location: "Online",
+        time: "1:00 p.m. – 4:00 p.m.",
+      },
+      {
+        title: "Comic Strip Making",
+        location: "Computer Labs 3 & 4",
+        time: "2:00 p.m. – 5:00 p.m.",
+      },
+    ],
+  },
+  {
+    day: "22",
+    events_day: [
+      {
+        title: "Hackathon",
+        location: "Auditorium 1",
+        time: "8:00 a.m. – 6:00 p.m.",
+      },
+      {
+        title: "Gaming Tournament – Round 2 & Grand Finals",
+        location: "Auditorium 2 & Computer Labs 3 and 4",
+        time: "8:00 a.m. – 2:00 p.m.",
+      },
+      {
+        title: "3D Photography",
+        location: "Open Campus",
+        time: "10:00 a.m. – 1:00 p.m.",
+      },
+    ],
+  },
+  {
+    day: "23",
+    events_day: [
+      {
+        title: "Hackathon – Project Presentations & Judging",
+        location: "Auditorium 1",
+        time: "9:00 a.m. – 12:00 p.m.",
+      },
+      {
+        title: "Prize Distribution & Closing Ceremony",
+        location: "Auditorium 1",
+        time: "12:00 p.m. onwards",
+      },
+    ],
+  },
+];
+
+  
   return (
     <div className="flex flex-col items-center py-2 px-4">
       {/* Title */}
@@ -189,16 +187,16 @@ const HomePage = () => {
       </div>
       <section className="my-12 px-4 py-10 flex justify-center items-center text-center">
         <div className="w-full max-w-3xl">
-          <h1 className="text-grad text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide leading-tight">
+          {/* <h1 className="text-grad text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-wide leading-tight">
             The Event Timeline Is <br />
             Coming Soon
           </h1>
 
           <p className="mt-3 text-sm sm:text-base md:text-lg text-gray-400">
             Stay tuned for the complete schedule of TechFest 6.0.
-          </p>
+          </p> */}
 
-          {/* <Timeline /> */}
+          <Timeline />
         </div>
       </section>
     </container>

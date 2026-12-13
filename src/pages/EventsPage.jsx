@@ -42,10 +42,11 @@ const EventsPage = () => {
       points: [
         "Generate an AI image based on the given theme.",
         "Use the 20-minute preparation period to research the theme and refine your idea.",
+        "Prepare and finalize your prompt within 1 hour.",
         "Generate the final image using only one prompt.",
         "Showcase creativity and effective AI communication.",
       ],
-      meta: ["Duration: 1 Hour", "Research & Preparation: 20 Minutes"],
+      meta: ["Duration: 3-4 Hour"],
       image: Prompt,
     },
     {
@@ -72,7 +73,7 @@ const EventsPage = () => {
         "Collaborate, brainstorm, design, and build within the event time limit.",
         "Showcase teamwork, creativity, and problem-solving skills.",
       ],
-      meta: ["Duration: 9 Hours", "Team Size: 2–4 Members"],
+      meta: ["Duration: 10 Hours", "Team Size: 2–4 Members"],
       image: hackathon,
     },
     {
@@ -86,7 +87,10 @@ const EventsPage = () => {
         "Bring your own art supplies and creative resources; sheets will be provided at the venue.",
         "Use illustrations and dialogues to make every frame count.",
       ],
-      meta: ["Duration: 3 Hours", "Format: As specified by organizers"],
+      meta: [
+        "Duration: 3 Hours",
+        "Format: As specified by organizers on event day",
+      ],
       image: Comic,
     },
     {
@@ -95,11 +99,11 @@ const EventsPage = () => {
         "Capture Beyond the Ordinary\n\nA great photograph is more than just an image; it is a story told through perspective, lighting, composition, and creativity. In this challenge, participants will be provided with three objects at the venue and must capture one photograph within the given time.",
       points: [
         "Use the three objects provided at the venue.",
-        "Capture only one final photograph within 30 minutes.",
+        "Capture only one final photograph within 1 hr and 30 min",
         "Focus on creativity, composition, lighting, and perspective.",
         "Explore depth, dimensions, and shadows to create a striking visual composition.",
       ],
-      meta: ["Duration: 1 Hour", "Team Size: 1–2 Members"],
+      meta: ["Duration: 3 Hour", "Team Size: 1–2 Members"],
       image: photography,
     },
   ];
@@ -141,7 +145,7 @@ const EventsPage = () => {
               text-[10px] sm:text-xs md:text-sm
               font-bold uppercase
               tracking-[0.25em] sm:tracking-[0.35em]
-              text-[#718CEB]
+              text-[#2563EB]
             "
           >
             Discover <span className="text-white/25">•</span> Innovate{" "}
@@ -151,7 +155,7 @@ const EventsPage = () => {
           <h1
             className="
               text-grad
-              text-4xl sm:text-5xl md:text-6xl
+              text-5xl sm:text-6xl md:text-6xl
               font-extrabold tracking-wide
             "
           >
@@ -170,18 +174,28 @@ const EventsPage = () => {
 
           <p
             className="
-              mx-auto mt-5
-              max-w-2xl
-              px-1
-              text-center
-              text-xs sm:text-sm md:text-base
-              leading-relaxed
-              text-white/55
-            "
+    relative z-10
+    mx-auto mt-5
+    max-w-2xl
+    px-1
+    text-center
+    text-base sm:text-lg
+    leading-relaxed
+    text-white
+    opacity-100
+  "
           >
             Explore exciting challenges, showcase your skills, and be part of
             the innovation at{" "}
-            <span className="font-semibold text-white/85">TechFest 6.0.</span>
+            <span className="font-semibold text-[#296af8]">TechFest 6.0.</span>
+          </p>
+          <br />
+
+          <p className="mt-6 space-evenly font-extralight text-center text-sm sm:text-sm leading-relaxed text-white">
+            <span className="font-bold text-white text-sm">NOTE: <br /> </span> The total
+            duration mentioned for each event includes participant registration,
+            the main competition/activity, refreshment break, judging, and award distribution,
+            wherever applicable.
           </p>
         </div>
       </section>
