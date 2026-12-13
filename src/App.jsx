@@ -1,7 +1,7 @@
-import React, { useEffect } from 'react'
-import { useLocation, Outlet } from 'react-router-dom'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
+import React, { useEffect } from "react";
+import { useLocation, Outlet } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 function App() {
   const location = useLocation();
@@ -18,7 +18,6 @@ function App() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
-
       <div className="flex flex-1 flex-col">
         <Outlet />
       </div>
@@ -28,4 +27,4 @@ function App() {
   );
 }
 
-export default App
+export default App;
