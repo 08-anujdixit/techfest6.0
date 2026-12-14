@@ -16,7 +16,10 @@ const CodeAThon = () => {
   const schedule = [
     { time: "8:00 – 9:00 AM", details: "Participants Check-in and Setup" },
     { time: "9:00 – 9:30 AM", details: "Opening & Briefing" },
-    { time: "9:30 – 10:00 AM", details: "Problem Statement Announcement & Guidelines" },
+    {
+      time: "9:30 – 10:00 AM",
+      details: "Problem Statement Announcement & Guidelines",
+    },
     { time: "10:00 – 1:00 PM", details: "Development Phase 1" },
     { time: "1:00 – 1:30 PM", details: "Refreshment Break" },
     { time: "1:30 – 3:30 PM", details: "Development Phase 2" },
@@ -106,8 +109,8 @@ const CodeAThon = () => {
 
         <p className="mx-auto mt-5 max-w-2xl text-sm sm:text-base md:text-lg leading-relaxed text-gray-300">
           Innovate. Build. Transform. Bring your ideas to life through
-          technology, teamwork, and creativity in an intensive 8-hour
-          development challenge.
+          technology, teamwork, and creativity in an exciting development
+          challenge.
         </p>
 
         <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-5">
@@ -127,16 +130,16 @@ const CodeAThon = () => {
           <p className="mt-5 text-sm sm:text-base md:text-lg leading-7 sm:leading-8 text-gray-300 text-justify">
             Step into the world of innovation, where creativity meets technology
             and ideas transform into impactful solutions! The TechFest Hackathon
-            is an intensive 8-hour coding sprint that challenges participants to
-            collaborate, think critically, and develop innovative solutions to
-            real-world problems. From brainstorming ideas and designing concepts
-            to coding and building functional prototypes, teams will push their
-            limits to turn their vision into reality within a limited timeframe.
-            Whether your passion lies in software development, artificial
-            intelligence, or solving everyday challenges through technology,
-            this is your opportunity to showcase your technical skills,
-            teamwork, and problem-solving abilities. Think innovatively, build
-            collaboratively, and create solutions that make a difference!
+            challenges participants to collaborate, think critically, and
+            develop innovative solutions to real-world problems. From
+            brainstorming ideas and designing concepts to coding and building
+            functional prototypes, teams will push their creative and technical
+            boundaries to turn their vision into reality. Whether your passion
+            lies in software development, artificial intelligence, or solving
+            everyday challenges through technology, this is your opportunity to
+            showcase your technical skills, teamwork, and problem-solving
+            abilities. Think innovatively, build collaboratively, and create
+            solutions that make a difference!
           </p>
 
           <div className="mt-6 space-y-3 text-sm sm:text-base text-gray-300">

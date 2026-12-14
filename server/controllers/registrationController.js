@@ -30,7 +30,7 @@ export const register = async (req, res) => {
   const phone = clean(formData.phone);
   const college = clean(formData.college);
   const studentID = clean(formData.studentID);
-  const transactionId = clean(formData.transactionId);
+  const transactionId = clean(formData.transactionId).replace(/\s+/g, "");
   const payeeName = clean(formData.payeeName);
   const event = clean(formData.event);
   const memberCount = Number(formData.membercount || 1);
