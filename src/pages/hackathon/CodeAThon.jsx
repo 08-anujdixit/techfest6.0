@@ -20,7 +20,6 @@ const CodeAThon = () => {
     { time: "10:00 – 1:00 PM", details: "Development Phase 1" },
     { time: "1:00 – 1:30 PM", details: "Refreshment Break" },
     { time: "1:30 – 3:30 PM", details: "Development Phase 2" },
-    { time: "1:30 – 3:30 PM", details: "Development Phase 2" },
     { time: "3:30 – 5:30 PM", details: "Final Development and Testing" },
     { time: "5:30 – 6:00 PM", details: "Project Submission" },
     {
