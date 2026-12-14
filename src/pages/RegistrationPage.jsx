@@ -6,9 +6,9 @@ import RegistrationForm from "../components/forms/RegistrationForm.jsx";
 
 const RegistrationPage = () => {
   const notices = [
-    // 'Registration verification may take 1–2 business days.',
-    // 'Ensure valid email and phone details for communication.',
-    "Something Big Is Loading… Registrations Soon!",
+    'Registration verification may take 1–2 business days.',
+    'Ensure valid email and phone no details for communication.',
+    // "Something Big Is Loading… Registrations Soon!",
   ];
 
   return (
@@ -92,7 +92,7 @@ const RegistrationPage = () => {
         </div>
       )}
 
-      {/* <RegistrationForm /> */}
+      <RegistrationForm />
       {/* <div id="particlesBg"><ParticlesBackground/></div> */}
     </main>
   );
