@@ -20,7 +20,7 @@ const Gaming = () => {
     { label: "Registration Fee", value: "₹300 per team" },
     {
       label: "Organizers",
-      value: "Computer Science Department, National PG College",
+      value: "Computer Science Department, National P.G. College",
     },
   ];
 

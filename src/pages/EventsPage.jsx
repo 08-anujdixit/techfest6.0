@@ -23,8 +23,10 @@ const EventsPage = () => {
   const events = [
     {
       name: "Expo + Pitch Deck",
-      intro:
-        "Innovate. Present. Inspire.\n\nHave a groundbreaking idea, a functional prototype, or a project that deserves the spotlight? Expo + Pitch Deck provides the perfect platform to showcase your innovation and entrepreneurial vision.",
+      intro: `"Innovate. Present. Inspire."
+
+        Have a groundbreaking idea, a functional prototype, or a project that deserves the spotlight? Expo + Pitch Deck provides the perfect platform to showcase your innovation and entrepreneurial vision.`,
+
       points: [
         "Present software applications, hardware models, prototypes, or startup ideas.",
         "Explain the problem, proposed solution, target audience, and unique features.",
@@ -37,8 +39,10 @@ const EventsPage = () => {
     },
     {
       name: "Prompt Engineering",
-      intro:
-        "One Prompt. Endless Possibilities.\n\nArtificial intelligence is changing the way we create, and the right prompt can make all the difference! Prompt Engineering challenges participants to combine research, imagination, and precision to generate a compelling AI-created image based on a given theme.",
+      intro: `"One Prompt. Endless Possibilities."
+
+        Artificial intelligence is changing the way we create, and the right prompt can make all the difference! Prompt Engineering challenges participants to combine research, imagination, and precision to generate a compelling AI-created image based on a given theme.`,
+
       points: [
         "Generate an AI image based on the given theme.",
         "Use the 20-minute preparation period to research the theme and refine your idea.",
@@ -51,22 +55,24 @@ const EventsPage = () => {
     },
     {
       name: "Gaming Tournament",
-      intro:
-        "Drop in. Fight hard. Claim the Booyah!\n\nGear up for an action-packed Free Fire Gaming Tournament at TechFest 6.0! Assemble your squad, sharpen your skills, and get ready to face off against competing teams. Put your aim, strategy, reflexes, and teamwork to the ultimate test.",
+      intro: `"Drop In. Fight Hard. Claim the Booyah!"
+
+        Gear up for an action-packed Free Fire Gaming Tournament at TechFest 6.0! Assemble your squad, sharpen your skills, and get ready to face off against competing teams. Put your aim, strategy, reflexes, and teamwork to the ultimate test.`,
       points: [
-        "Form a squad of exactly 4 players.",
+        "Form a team of exactly 4 main players. You may also register 1 optional substitute player.",
         "Compete against other squads in thrilling Free Fire matches.",
         "Use strategy, coordination, and quick reflexes to outplay your opponents.",
         "Demonstrate your aiming skills, game sense, and teamwork.",
         "Fight for victory and the title of TechFest 6.0 champions.",
       ],
-      meta: ["Game: Free Fire", "Team Size: 4 Players"],
+      meta: ["Game: Free Fire", "Team Size: 4-5 Players"],
       image: gaming,
     },
     {
       name: "Hackathon",
-      intro:
-        "Innovate. Build. Transform.\n\nStep into the world of innovation, where ideas meet technology and creativity turns into solutions! The Hackathon challenges participants to collaborate, think critically, and develop innovative solutions to real-world problems within an intensive sprint.",
+      intro: `"Think. Build. Transform."
+
+        Step into the world of innovation, where ideas meet technology and creativity turns into solutions! The Hackathon challenges participants to collaborate, think critically, and develop innovative solutions to real-world problems within an intensive sprint.`,
       points: [
         "Develop innovative solutions through coding and prototyping.",
         "Focus on real-world problems using technology and AI.",
@@ -78,8 +84,10 @@ const EventsPage = () => {
     },
     {
       name: "Comic Strip Making",
-      intro:
-        "Imagine. Illustrate. Narrate.\n\nStories have the power to entertain, inspire, and communicate powerful messages, sometimes with just a few frames. Comic Strip Making challenges participants to create an engaging comic by combining illustrations, characters, dialogues, and storytelling into a cohesive narrative.",
+      intro: `"Imagine. Illustrate. Narrate."
+
+        Stories have the power to entertain, inspire, and communicate powerful messages, sometimes with just a few frames. Comic Strip Making challenges participants to create an engaging comic by combining illustrations, characters, dialogues, and storytelling into a cohesive narrative.`,
+
       points: [
         "Create a comic strip consisting of 6–8 frames.",
         "Develop an engaging and meaningful storyline.",
@@ -95,8 +103,9 @@ const EventsPage = () => {
     },
     {
       name: "3D Photography",
-      intro:
-        "Capture Beyond the Ordinary\n\nA great photograph is more than just an image; it is a story told through perspective, lighting, composition, and creativity. In this challenge, participants will be provided with three objects at the venue and must capture one photograph within the given time.",
+      intro: `"See Beyond. Capture Depth."
+
+        A great photograph is more than just an image; it is a story told through perspective, lighting, composition, and creativity. In this challenge, participants will be provided with three objects at the venue and must capture one photograph within the given time.`,
       points: [
         "Use the three objects provided at the venue.",
         "Capture only one final photograph within 1 hr and 30 min",
@@ -192,10 +201,12 @@ const EventsPage = () => {
           <br />
 
           <p className="mt-6 space-evenly font-extralight text-center text-sm sm:text-sm leading-relaxed text-white">
-            <span className="font-bold text-white text-sm">NOTE: <br /> </span> The total
-            duration mentioned for each event includes participant registration,
-            the main competition/activity, refreshment break, judging, and award distribution,
-            wherever applicable.
+            <span className="font-bold text-white text-sm">
+              NOTE: <br />{" "}
+            </span>{" "}
+            The total duration mentioned for each event includes participant
+            registration, the main competition/activity, refreshment break,
+            judging, and award distribution, wherever applicable.
           </p>
         </div>
       </section>

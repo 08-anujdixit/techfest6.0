@@ -89,13 +89,14 @@ const INITIAL_FORM_DATA = {
 
   transactionId: "",
 
+  payeeName: "",
+
   event: "",
 
   membercount: "",
 
   terms_and_conditions: false,
 };
-
 
 const getEventFee = (selectedEvent, memberCount) => {
   if (!selectedEvent) return 0;
@@ -243,7 +244,7 @@ const RegistrationForm = () => {
     setFormData((prev) => ({
       ...prev,
 
-      [name]: type === "checkbox" ? checked : value.trim(),
+      [name]: type === "checkbox" ? checked : value,
     }));
   };
 
@@ -272,9 +273,11 @@ const RegistrationForm = () => {
 
     if (memberArray.length !== memberCount - 1) {
       showMessage(
-        `You selected a team size of ${memberCount}. Please enter all ${
-          memberCount - 1
-        } additional member name(s).`,
+        isGaming
+          ? "Gaming requires the participant name and all 3 additional member names. Please fill all 3 member fields and click Add Members."
+          : `You selected a team size of ${memberCount}. Please enter all ${
+              memberCount - 1
+            } additional member name(s).`,
       );
 
       return;
@@ -347,6 +350,13 @@ const RegistrationForm = () => {
       return;
     }
 
+    if (!formData.payeeName.trim()) {
+      showMessage(
+        "Please enter the payee name (account holder's name) used for the payment.",
+      );
+      return;
+    }
+
     if (!formData.terms_and_conditions) {
       showMessage("Please accept the event rules and regulations to proceed.");
       return;
@@ -357,6 +367,7 @@ const RegistrationForm = () => {
         ...formData,
         // All events, including Hackathon, require a transaction ID.
         transactionId: formData.transactionId.trim(),
+        payeeName: formData.payeeName.trim(),
         membercount: memberCount,
       },
       teamName: requiresTeamDetails ? teamName.trim() : "",
@@ -720,6 +731,10 @@ const RegistrationForm = () => {
                       className="my-2 w-full min-w-0 rounded-md border border-[#1E40AF] bg-[#050816] p-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-[#2563EB] md:text-base"
                       onChange={(e) => setSubstitute(e.target.value)}
                     />
+
+                    <p className="mb-3 text-sm text-slate-300">
+                      Team size: {substitute.trim() ? 5 : 4}
+                    </p>
                   </>
                 ) : null}
 
@@ -764,34 +779,57 @@ const RegistrationForm = () => {
               />
             </div>
 
-            {/* TRANSACTION NUMBER AND QR BUTTON */}
+            {/* TRANSACTION DETAILS AND QR BUTTON */}
 
-            {selectedEvent && selectedEvent.name !== "Choose Event to Enroll" ? (
-              <div className="my-4 flex min-w-0 items-center gap-2 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-3 transition-colors focus-within:border-[#2563EB] md:w-[30%]">
-                <input
-                  disabled={regBtn}
-                  required
-                  onChange={handleChange}
-                  value={formData.transactionId}
-                  name="transactionId"
-                  type="text"
-                  placeholder="Transaction Number"
-                  className="w-full min-w-0 bg-transparent p-2 text-sm text-white outline-none placeholder:text-slate-400 md:text-base"
-                />
+            {selectedEvent &&
+            selectedEvent.name !== "Choose Event to Enroll" ? (
+              <>
+                {/* TRANSACTION NUMBER */}
+                <div className="my-4 flex min-w-0 items-center gap-2 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-3 transition-colors focus-within:border-[#2563EB] md:w-[30%]">
+                  <input
+                    disabled={regBtn}
+                    required
+                    onChange={handleChange}
+                    value={formData.transactionId}
+                    name="transactionId"
+                    type="text"
+                    placeholder="Transaction Number"
+                    className="w-full min-w-0 bg-transparent p-2 text-sm text-white outline-none placeholder:text-slate-400 md:text-base"
+                  />
 
-                <Button
-                  css="m-0 h-auto"
-                  btnCss="p-0 md:text-[12px]"
-                  type="button"
-                  onClick={(e) => {
-                    e.preventDefault();
+                  <Button
+                    css="m-0 h-auto"
+                    btnCss="p-0 md:text-[12px]"
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
 
-                    setShow(true);
-                  }}
-                >
-                  QR
-                </Button>
-              </div>
+                      setShow(true);
+                    }}
+                  >
+                    QR
+                  </Button>
+                </div>
+
+                {/* PAYEE NAME / PAYMENT ACCOUNT HOLDER */}
+                <div className="my-4 min-w-0 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-3 transition-colors focus-within:border-[#2563EB] md:w-[30%]">
+                  <input
+                    disabled={regBtn}
+                    required
+                    onChange={handleChange}
+                    value={formData.payeeName}
+                    name="payeeName"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="Payee Name (Account Holder)"
+                    aria-label="Payee Name (Account Holder)"
+                    className="w-full min-w-0 bg-transparent p-2 text-sm text-white outline-none placeholder:text-slate-400 md:text-base"
+                  />
+                  <p className="px-2 pb-1 text-xs font-normal text-slate-400">
+                    Enter the account holder's name used to make the payment.
+                  </p>
+                </div>
+              </>
             ) : null}
 
             {/* EVENT RULES */}

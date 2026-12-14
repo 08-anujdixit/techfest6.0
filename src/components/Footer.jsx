@@ -231,7 +231,7 @@ const Footer = () => {
               uppercase
             "
                 >
-                  National PG College
+                  National P.G. College
                 </p>
 
                 <h2

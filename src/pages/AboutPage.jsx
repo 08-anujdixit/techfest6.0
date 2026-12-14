@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import "../Custom.css";
 
 // SPONSORS
-import idp from "../assets/sponsors/idp.png";
+// import idp from "../assets/sponsors/idp.png";
 // import imps from "../assets/sponsors/imps.png";
 // import itv from "../assets/sponsors/it-vedant.png";
 
@@ -21,17 +21,17 @@ const AboutPage = () => {
       k: 2,
       heading: "Registration",
       // disc: "The deadline for registration is in February, 2026. Participants may edit their registration details by contacting the registration team, but cancellations are not permitted once registration is confirmed.",
-      disc: "Registrations for TechFest 6.0 will open soon. Stay tuned and get ready to innovate, compete, and create!",
+      disc: "Registrations for TechFest 6.0 are now open! Participants can register through the official TechFest 6.0 website.",
     },
     {
       k: 3,
       heading: "Participation Rules",
-      disc: "Participants must maintain decorum and discipline throughout the event. Event-specific rules will be provided and must be adhered to by all participants. Participants may register for multiple events, provided there are no timing or scheduling conflicts",
+      disc: "All participants are expected to maintain proper decorum and discipline throughout the event. They must strictly follow the general guidelines and event-specific rules communicated by the organizers.",
     },
     {
       k: 4,
       heading: "Fees and Payments",
-      disc: "The registration fee is non-refundable once an admit card has been issued. Payments can be made via UPI and will be verified by your given upi id.",
+      disc: "The registration fee is non-refundable once an admit card has been issued. Payments can be made via UPI and will be verified by your given UPI ID",
     },
     {
       k: 5,
@@ -94,7 +94,7 @@ const AboutPage = () => {
     {
       k: 8,
       heading: "Changes to This Privacy Policy",
-      disc: "We reserve the right to update this Privacy Policy at any time. Participants will be notified of any changes through email and updates on our website.",
+      disc: "We reserve the right to revise or update this Privacy Policy at any time. Participants will be notified of any significant changes through their registered email address or phone number, and updated policies will be published on the official TechFest 6.0 website.",
     },
     {
       k: 9,
@@ -130,7 +130,7 @@ const AboutPage = () => {
         },
         {
           heading: "Required Information:",
-          disc: "Participants need to provide the following details for a refund request Transaction ID, Participant Name, Contact Details",
+          disc: "Participants need to provide the following details for a refund request Transaction ID, Participant Name, Contact Details.",
         },
         {
           heading: "Refund Processing Time:",
@@ -156,15 +156,11 @@ const AboutPage = () => {
     {
       k: 4,
       heading: "Mode of Refund",
-      disc: "Refunds will be processed using the original payment method, which may include:-",
+      disc: "All eligible refunds will be processed through the original payment method used during registration. The available refund mode includes:",
       conditions: [
         {
-          heading: "Razorpay:",
-          disc: "If used for payment.",
-        },
-        {
           heading: "UPI:",
-          disc: "If the payment was made via UPI.",
+          disc: "Refunds for payments made via UPI will be credited to the original UPI account used for the transaction.",
         },
       ],
     },
@@ -175,7 +171,7 @@ const AboutPage = () => {
       conditions: [
         {
           heading: "In Case of Cancellation or Rescheduling:",
-          disc: "If Techfest 6.0 is cancelled or rescheduled by the organizers, all participants will be eligible for a full refund.",
+          disc: "If TechFest 6.0 is cancelled or rescheduled by the organizers, all participants will be eligible for a full refund.",
         },
         {
           heading: "Full Refund Assurance:",
@@ -284,7 +280,7 @@ const AboutPage = () => {
           This Privacy Policy explains how{" "}
           <a href="/">
             <span className="text-grad font-extrabold font-mono">
-              Techfest 6.0
+              TechFest 6.0
             </span>
           </a>
           , organized by National Post Graduate College, Lucknow, collects,
@@ -314,7 +310,7 @@ const AboutPage = () => {
           participants of{" "}
           <a href="/">
             <span className="text-grad font-extrabold font-mono">
-              Techfest 6.0
+              TechFest 6.0
             </span>
           </a>
           . Below is our Refund and Cancellation Policy:
@@ -353,7 +349,7 @@ const AboutPage = () => {
           you for participating in{" "}
           <a href="/">
             <span className="text-grad font-extrabold font-mono">
-              Techfest 6.0
+              TechFest 6.0
             </span>
           </a>{" "}
           !
@@ -424,8 +420,11 @@ const AboutPage = () => {
 
         <p className="text-lg my-3">
           <strong className="text-grad">Student Coordinators: </strong>
-          <a className="block" href="tel:+917905805451">
-            +91 7905805451
+          <a className="block" href="tel:+919305321134">
+            +91 9305321134
+          </a>
+          <a className="block" href="tel:+91847099636">
+            +91 8470996367
           </a>
           <a className="block" href="tel:+918795044201">
             +91 8795044201

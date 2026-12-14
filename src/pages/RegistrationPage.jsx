@@ -8,6 +8,7 @@ const RegistrationPage = () => {
   const notices = [
     'Registration verification may take 1–2 business days.',
     'Ensure valid email and phone no details for communication.',
+    'For any queries regarding the registration process, please reach out to the Student Coordinator through the Contact Us page on our website.'
     // "Something Big Is Loading… Registrations Soon!",
   ];
 

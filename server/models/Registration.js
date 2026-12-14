@@ -1,10 +1,15 @@
-
 import mongoose from "mongoose";
 
 const registrationSchema = new mongoose.Schema({
   regID: {
     type: String,
     default: "",
+  },
+
+  payeeName: {
+    type: String,
+    required: true,
+    trim: true,
   },
 
   transactionId: {
@@ -22,6 +27,7 @@ const registrationSchema = new mongoose.Schema({
   email: {
     type: String,
     required: true,
+    trim: true,
     lowercase: true,
     match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
   },
@@ -56,6 +62,7 @@ const registrationSchema = new mongoose.Schema({
 
   teamName: {
     type: String,
+    trim: true,
     default: "",
   },
 
@@ -63,6 +70,7 @@ const registrationSchema = new mongoose.Schema({
     type: Number,
     default: 1,
     min: 1,
+    max: 5, // Gaming: 4 players + 1 substitute
   },
 
   members: {
@@ -72,6 +80,7 @@ const registrationSchema = new mongoose.Schema({
 
   substitute: {
     type: String,
+    trim: true,
     default: "",
   },
 
@@ -81,9 +90,14 @@ const registrationSchema = new mongoose.Schema({
     min: 0,
   },
 
+  feeIsPaid: {
+    type: Boolean,
+    default: false,
+  },
+
   terms_and_conditions: {
     type: String,
-    default: "I accept.",
+    default: "",
   },
 
   createdAt: {
@@ -91,5 +105,8 @@ const registrationSchema = new mongoose.Schema({
     default: Date.now,
   },
 });
+
+// One registration per email per event, even if two requests arrive together
+registrationSchema.index({ email: 1, enrolledEvent: 1 }, { unique: true });
 
 export default mongoose.model("Registration", registrationSchema);
