@@ -24,11 +24,11 @@ const Footer = () => {
       slug: "/register",
       active: true,
     },
-    // {
-    //   name: "Brochure",
-    //   slug: "",
-    //   active: true,
-    // },
+    {
+      name: "Brochure",
+      slug: "/brochure/TechFest%206.0%20Brochure.pdf",
+      active: true,
+    },
     {
       name: "Events",
       slug: "/events",
@@ -286,33 +286,34 @@ const Footer = () => {
                     <a
                       href={
                         l.name === "Brochure"
-                          ? "/brochure/Techfest 5.0 Brochure.pdf"
+                          ? l.slug
                           : l.slug
                       }
                       download={l.name === "Brochure" ? true : false}
                       onClick={
                         l.name === "Brochure"
                           ? () => {
-                              setTimeout(() => {
-                                setDownload((p) => ({
-                                  ...p,
-                                  status: !status,
-                                }));
-                              }, 500);
+                              setDownload({
+                                status: true,
+                                fade: "reverseFade",
+                              });
 
                               setTimeout(() => {
                                 setDownload((p) => ({
                                   ...p,
                                   fade: "customFade",
                                 }));
-                              }, 1000);
+                              }, 1500);
 
-                              setDownload((p) => ({
-                                status: !status,
-                                fade: "reverseFade",
-                              }));
+                              setTimeout(() => {
+                                setDownload((p) => ({
+                                  ...p,
+                                  status: false,
+                                  fade: "reverseFade",
+                                }));
+                              }, 2000);
                             }
-                          : null
+                          : undefined
                       }
                       className="
                   text-gray-500

@@ -5,11 +5,11 @@ dotenv.config();
 
 // Keep fees and team sizes in sync with EVENTS in RegistrationForm
 const EVENTS = {
-  Hackathon: { fee: 40, perMember: true, min: 2, max: 4 },
+  Hackathon: { fee: 160, perMember: false, min: 2, max: 4 },
   "Expo + Pitchdeck": { fee: 75, perMember: true, min: 1, max: 4 },
-  "Prompt Engineering": { fee: 50, perMember: true, min: 1, max: 2 },
-  "3D Photography": { fee: 50, perMember: true, min: 1, max: 2 },
-  "Comic Strip Making": { fee: 75, perMember: false, min: 1, max: 1 },
+  "Prompt Engineering": { fee: 75, perMember: true, min: 1, max: 2 },
+  "3D Photography": { fee: 75, perMember: true, min: 1, max: 2 },
+  "Comic Strip Making": { fee: 100, perMember: false, min: 1, max: 1 },
   Gaming: { fee: 300, perMember: false, min: 4, max: 4 },
 };
 

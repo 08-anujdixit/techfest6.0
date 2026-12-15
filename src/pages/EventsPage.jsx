@@ -6,12 +6,12 @@ import "../Custom.css";
 import TF_Logo from "../assets/images/TF_Logo.jpeg";
 
 // Images for TechFest 6.0
-import expo from "../assets/tf6.0_images/expo.jpeg";
-import photography from "../assets/tf6.0_images/photography.jpeg";
-import Prompt from "../assets/tf6.0_images/Prompt.jpeg";
-import hackathon from "../assets/tf6.0_images/hackathon.jpeg";
-import Comic from "../assets/tf6.0_images/Comic.jpeg";
-import gaming from "../assets/tf6.0_images/gaming.jpeg";
+import expo from "../assets/tf6.0_images/expo.jpg";
+import photography from "../assets/tf6.0_images/3dphotography.png";
+import Prompt from "../assets/tf6.0_images/prompteng.png";
+import hackathon from "../assets/tf6.0_images/hackathon.png";
+import Comic from "../assets/tf6.0_images/comic.jpg";
+import gaming from "../assets/tf6.0_images/game.png";
 
 const EventsPage = () => {
   const navigate = useNavigate();

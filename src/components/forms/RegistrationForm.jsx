@@ -7,11 +7,8 @@ import TF_Logo from "../../assets/images/TF_Logo.jpeg";
 import { register } from "../../services/registrationService.js";
 
 // QR CODES FOR TRANSACTION
-import rs50 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs50.png";
-import rs80 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs80.png";
 import rs75 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs75.png";
 import rs100 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs100.png";
-import rs120 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs120.png";
 import rs150 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs150.png";
 import rs160 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs160.png";
 import rs225 from "../../assets/tf6.0_images/TechFest_Payment_QRs/Rs225.png";
@@ -29,8 +26,8 @@ const EVENTS = [
   {
     name: "Hackathon",
     status: true,
-    fee: 40,
-    feePerMember: true,
+    fee: 160,
+    feePerMember: false,
     minMembers: 2,
     maxMembers: 4,
   },
@@ -45,7 +42,7 @@ const EVENTS = [
   {
     name: "Prompt Engineering",
     status: true,
-    fee: 50,
+    fee: 75,
     feePerMember: true,
     minMembers: 1,
     maxMembers: 2,
@@ -53,7 +50,7 @@ const EVENTS = [
   {
     name: "3D Photography",
     status: true,
-    fee: 50,
+    fee: 75,
     feePerMember: true,
     minMembers: 1,
     maxMembers: 2,
@@ -61,7 +58,7 @@ const EVENTS = [
   {
     name: "Comic Strip Making",
     status: true,
-    fee: 75,
+    fee: 100,
     feePerMember: false,
     minMembers: 1,
     maxMembers: 1,
@@ -101,11 +98,6 @@ const INITIAL_FORM_DATA = {
 const getEventFee = (selectedEvent, memberCount) => {
   if (!selectedEvent) return 0;
 
-  if (selectedEvent.name === "Hackathon") {
-    const hackathonFees = { 2: 80, 3: 120, 4: 160 };
-    return hackathonFees[Number(memberCount)] || 0;
-  }
-
   return selectedEvent.feePerMember
     ? selectedEvent.fee * Number(memberCount || 0)
     : selectedEvent.fee;
@@ -114,30 +106,17 @@ const getEventFee = (selectedEvent, memberCount) => {
 const getQR = (selectedEvent, memberCount) => {
   if (!selectedEvent) return TF_Logo;
 
-  if (selectedEvent.name === "Hackathon") {
-    switch (Number(memberCount)) {
-      case 2:
-        return rs80;
-      case 3:
-        return rs120;
-      case 4:
-        return rs160;
-      default:
-        return TF_Logo;
-    }
-  }
-
   const amount = getEventFee(selectedEvent, memberCount);
 
   switch (amount) {
-    case 50:
-      return rs50;
     case 75:
       return rs75;
     case 100:
       return rs100;
     case 150:
       return rs150;
+    case 160:
+      return rs160;
     case 225:
       return rs225;
     case 300:
