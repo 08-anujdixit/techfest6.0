@@ -288,7 +288,7 @@ const RegistrationForm = () => {
     ) {
       showMessage(
         isGaming
-          ? "Gaming requires exactly 4 members."
+          ? "Gaming requires atleast 4 members."
           : `For ${selectedEvent.name}, team size must be between ${selectedEvent.minMembers} and ${selectedEvent.maxMembers} member(s).`,
       );
       return;
@@ -723,7 +723,11 @@ const RegistrationForm = () => {
 
                 {member.length > 0 ? (
                   <p className="mt-2 text-sm text-green-400">
-                    {member.length} additional member(s) added successfully.
+                    {isGaming
+                      ? substitute.trim()
+                        ? "All 4 required players and 1 substitute player added successfully."
+                        : "All 4 required players added successfully. You can optionally add a substitute player."
+                      : `${member.length} additional member(s) added successfully.`}
                   </p>
                 ) : null}
               </div>
