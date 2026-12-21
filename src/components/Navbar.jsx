@@ -63,15 +63,15 @@ export default function Navbar() {
       active: true,
     },
     {
+      name: "Our Sponsors",
+      slug: "/sponsors",
+      active: true,
+    },
+    {
       name: "FAQ",
       slug: "/about/#query",
       active: true,
     },
-    {
-      name: "Our Sponsors",
-      slug: "/sponsors",
-      active: true,
-    }
   ];
 
   // Close menu whenever route changes
