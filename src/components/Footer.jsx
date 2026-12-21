@@ -59,11 +59,11 @@ const Footer = () => {
       slug: "/about/#query",
       active: true,
     },
-    // {
-    //   name: "Sponsors",
-    //   slug: "/about/#sponsors",
-    //   active: true,
-    // },
+    {
+      name: "Our Sponsors",
+      slug: "/sponsors",
+      active: true,
+    },
   ];
 
   const socialMediaAcc = [
