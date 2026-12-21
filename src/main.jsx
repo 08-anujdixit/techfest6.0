@@ -12,7 +12,7 @@ import CodeAThon from './pages/hackathon/CodeAThon'
 import Activate from './components/Activate'
 import Page404 from "./pages/Page404.jsx";
 import Gaming from "./pages/Gaming.jsx"
-// import Sponsorship from './pages/Sponsorship.jsx';
+import Sponsorship from './pages/Sponsorship.jsx';
 import UnderDevelopment from "./pages/UnderDevelopment.jsx";
 
 // Import ScrollToHash
@@ -61,10 +61,10 @@ const router = createBrowserRouter([
         path: "register",
         element: <RegistrationPage />,
       },
-      // {
-      //   path: "sponsors",
-      //   element: <Sponsorship/>
-      // }
+      {
+        path: "sponsors",
+        element: <Sponsorship/>
+      }
     ],
   },
   {
