@@ -65,7 +65,7 @@ export const register = async (req, res) => {
     }
 
     if (!college) return fail(res, "College/School is required.");
-    if (!studentID) return fail(res, "Student ID/Roll No. is required.");
+    
 
     if (!transactionId) {
       return fail(res, "Transaction ID is required for registration.");

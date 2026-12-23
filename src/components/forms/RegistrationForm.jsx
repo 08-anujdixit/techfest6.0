@@ -738,7 +738,6 @@ const RegistrationForm = () => {
             <div className="my-4 min-w-0 rounded-lg border border-[#1E40AF] bg-[#080F25] px-3 py-3 transition-colors focus-within:border-[#2563EB] md:w-[30%]">
               <input
                 disabled={regBtn}
-                required
                 onChange={handleChange}
                 name="studentID"
                 type="text"
