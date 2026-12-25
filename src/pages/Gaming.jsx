@@ -1,4 +1,3 @@
-
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import "../Custom.css";
@@ -27,17 +26,18 @@ const Gaming = () => {
   return (
     <div className="min-h-screen w-full overflow-hidden text-white">
       {/* Hero Section */}
+      {/* Hero Section */}
       <section className="px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 md:pt-20 pb-12 text-center">
         <p className="text-xs sm:text-sm md:text-base uppercase tracking-[0.25em] text-gray-400">
           TechFest 6.0 Presents
         </p>
 
-        <h1 className="mt-4 text-4xl sm:text-5xl md:text-7xl lg:text-7xl font-extrabold tracking-wide">
-          FREE FIRE GAMING
+        <h1 className="mt-4 text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-wide">
+          NPGC CUP
         </h1>
 
-        <h2 className="mt-2 text-xl sm:text-2xl md:text-4xl font-bold text-[#2563EB]">
-          TOURNAMENT
+        <h2 className="mt-3 text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-[#2563EB]">
+          FREE FIRE GAMING TOURNAMENT
         </h2>
 
         <p className="mx-auto mt-5 max-w-2xl text-sm sm:text-base md:text-lg leading-relaxed text-gray-300">
@@ -126,7 +126,6 @@ const Gaming = () => {
           </h2>
 
           <div className="mt-6 space-y-6 text-sm sm:text-base leading-relaxed text-gray-300">
-
             {/* 1. TOURNAMENT FORMAT */}
             <div>
               <h3 className="text-base sm:text-lg font-bold text-white mb-2">
@@ -419,7 +418,6 @@ const Gaming = () => {
                 </li>
               </ul>
             </div>
-
           </div>
         </div>
       </section>

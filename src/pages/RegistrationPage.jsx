@@ -8,8 +8,9 @@ const RegistrationPage = () => {
   const notices = [
     'Registrations are now OPEN! Participate in exciting events, showcase your talent, win amazing cash prizes, and enjoy complimentary refreshments as well! 🎉🏆',
     'Registrations for TechFest 6.0 are open to all university, college, and school students!',
-    'Registration verification may take 1–2 business days.',
+    'After completing the payment through the QR code, participants must enter their 12-digit Transaction ID (also known as the UPI Reference Number or UTR Number) in the Transaction ID field.',
     'Ensure valid email and phone no details for communication.',
+    'Registration verification may take 1–2 business days.',
     'For any queries regarding the registration process, please reach out to the Student Coordinator through the Contact Us page on our website.'
   ];
 

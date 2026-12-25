@@ -11,22 +11,21 @@ import "../Custom.css";
 
 //sponsor images
 import IDP from "../assets/sponsors/idp.png"
-// import IT from "../assets/sponsors/it-vedant.png"
+import IT from "../assets/sponsors/it-vedant.png"
 // import learntrail from "../assets/sponsors/LearnTrail.jpg";
 // import ims from "../assets/sponsors/IMS.jpeg";
 // import kabeer from "../assets/sponsors/kabeer.png";
 import INSANE from "../assets/sponsors/INSANE.jpeg"
 // import Monster from "../assets/sponsors/Monster.jpeg";
 // import Mehkko from "../assets/sponsors/MEHKKO.jpeg";
-// import Eventliner from "../assets/sponsors/Eventliner.jpeg";
 // import MAAC from "../assets/sponsors/MAAC.jpg";
-// import Fellaride from "../assets/sponsors/Fellaride.jpeg";
+import Fellaride from "../assets/sponsors/Fellaride.jpeg";
 const sponsorGroups = [
   {
     title: "Education Sponsors",
     sponsors: [
       { name: "IDP", tagline: "Education Partnership", image: IDP, instagram: "https://www.instagram.com/idp.india/?hl=en", discord: "", website: "https://www.idp.com/india/", map: "https://share.google/IFnPhQmmN7HBVJOzE" },
-      //{ name: "IT Vedant", tagline: "Education Partnership", image: IT, instagram: "https://www.instagram.com/itvedant_lucknow/", discord: "", website: " https://www.itvedant.com/", map: "https://maps.app.goo.gl/A2DAufPNPXVC748w8?g_st=aw" },
+      { name: "IT Vedant", tagline: "Education Partnership", image: IT, instagram: "https://www.instagram.com/itvedant_lucknow/", discord: "", website: " https://www.itvedant.com/", map: "https://maps.app.goo.gl/A2DAufPNPXVC748w8?g_st=aw" },
       // { name: "Learn Trail", tagline: "Education Partnership", image: learntrail, instagram: "https://www.instagram.com/learntrail/", discord: "", website: "https://www.learntrail.in/", map: "" },
       //{ name: "IMS", tagline: "Education Partnership", image: ims, instagram: "https://www.instagram.com/ims.india/", discord: "", website: "https://www.imsindia.com/", map: "https://share.google/Gteuqc9VEuAPPmrGk" },
     ],
@@ -56,15 +55,15 @@ const sponsorGroups = [
   //     { name: "Mehko", tagline: "Gifting Partnership", image: Mehkko, instagram: "https://www.instagram.com/mehkko?bqrl=MXNmaHhsbzVnemUycg==", discord: "", website: "", map: "" },
   //   ],
   // },
-  // {
-  //   title: "Other Partners",
-  //   sponsors: [
-  //     { name: "Fellaride", tagline: "Official Sponsor of TechFest 6.0", image: Fellaride, instagram: "https://www.instagram.com/fellaride/", discord: "", website: "https://fellaride.com/", map: "https://maps.app.goo.gl/vKoLGkdQr2bJiA4b7"},
-  //     { name: "MAAC", tagline: "Official Sponsor of TechFest 6.0", image: MAAC, instagram: "https://www.instagram.com/maacindiaofficial/?hl=en", discord: "", website: "https://www.maacindia.com/", map: "https://maps.app.goo.gl/v7c8Jjpki59syr3A6" },
-  //     // { name: "Solar", tagline: "Official Sponsor of TechFest 6.0", image: "", instagram: "", discord: "", website: "", map: ""},
+  {
+    title: "Other Partners",
+    sponsors: [
+      { name: "Fellaride", tagline: "Official Sponsor of TechFest 6.0", image: Fellaride, instagram: "https://www.instagram.com/fellaride/", discord: "", website: "https://fellaride.com/", map: "https://maps.app.goo.gl/vKoLGkdQr2bJiA4b7"},
+      // { name: "MAAC", tagline: "Official Sponsor of TechFest 6.0", image: MAAC, instagram: "https://www.instagram.com/maacindiaofficial/?hl=en", discord: "", website: "https://www.maacindia.com/", map: "https://maps.app.goo.gl/v7c8Jjpki59syr3A6" },
+      // { name: "Solar", tagline: "Official Sponsor of TechFest 6.0", image: "", instagram: "", discord: "", website: "", map: ""},
       
-  //   ],
-  // },
+    ],
+  },
 ];
 
 
